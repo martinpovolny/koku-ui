@@ -8,6 +8,7 @@ import type { UserAccess } from 'api/userAccess';
 import { isOnPremEnabled } from 'components/featureToggle';
 import type { ComputedAwsReportItemsParams } from 'routes/utils/computedReport/getComputedAwsReportItems';
 import type { ComputedAzureReportItemsParams } from 'routes/utils/computedReport/getComputedAzureReportItems';
+import type { ComputedEventsReportItemsParams } from 'routes/utils/computedReport/getComputedEventsReportItems';
 import type { ComputedGcpReportItemsParams } from 'routes/utils/computedReport/getComputedGcpReportItems';
 import type { ComputedOcpReportItemsParams } from 'routes/utils/computedReport/getComputedOcpReportItems';
 import { hasCloudProvider, hasCurrentMonthData, hasData, hasPreviousMonthData } from 'routes/utils/providers';
@@ -17,6 +18,7 @@ import {
   hasGcpAccess,
   isAwsAvailable,
   isAzureAvailable,
+  isEventsAvailable,
   isGcpAvailable,
   isOcpAvailable,
 } from 'utils/userAccess';
@@ -26,6 +28,7 @@ export const enum PerspectiveType {
   awsOcp = 'aws_ocp', // Aws filtered by Ocp
   azure = 'azure',
   azureOcp = 'azure_ocp', // Azure filtered by Ocp
+  events = 'events',
   gcp = 'gcp',
   gcpOcp = 'gcp_ocp', // Gcp filtered by Ocp
   ocp = 'ocp',
@@ -65,6 +68,19 @@ export const groupByAzureOptions: {
   { label: 'resource_location', value: 'resource_location' },
 ];
 
+export const groupByEventsOptions: {
+  label: string;
+  value: ComputedEventsReportItemsParams['idKey'];
+}[] = [
+  { label: 'service', value: 'service' },
+  { label: 'tenant', value: 'tenant' },
+  { label: 'project', value: 'project' },
+  { label: 'meter', value: 'meter' },
+  { label: 'catalog_item', value: 'catalog_item' },
+  { label: 'instance_type', value: 'instance_type' },
+  { label: 'user', value: 'user' },
+];
+
 export const groupByGcpOptions: {
   label: string;
   value: ComputedGcpReportItemsParams['idKey'];
@@ -98,6 +114,7 @@ export const groupByOcpOptions: {
 export const getPerspectiveDefault = ({
   awsProviders,
   azureProviders,
+  eventsProviders,
   gcpProviders,
   ocpProviders,
   queryFromRoute,
@@ -105,6 +122,7 @@ export const getPerspectiveDefault = ({
 }: {
   awsProviders: Providers;
   azureProviders: Providers;
+  eventsProviders?: Providers;
   gcpProviders: Providers;
   ocpProviders: Providers;
   queryFromRoute: Query;
@@ -113,7 +131,9 @@ export const getPerspectiveDefault = ({
   const perspective = queryFromRoute.perspective;
 
   // Upon page refresh, perspective param takes precedence
-  // Todo: Add ocp here?
+  if (perspective === PerspectiveType.events && isEventsAvailable(userAccess, eventsProviders)) {
+    return perspective;
+  }
   if (!isOnPremEnabled) {
     switch (perspective) {
       case PerspectiveType.aws:
@@ -129,6 +149,10 @@ export const getPerspectiveDefault = ({
 
   if (isOcpAvailable(userAccess, ocpProviders)) {
     return PerspectiveType.ocp;
+  }
+
+  if (isEventsAvailable(userAccess, eventsProviders)) {
+    return PerspectiveType.events;
   }
 
   if (isOnPremEnabled) {
@@ -167,6 +191,9 @@ export const getGroupByDefault = (perspective: string) => {
     case PerspectiveType.azureOcp:
       result = 'subscription_guid';
       break;
+    case PerspectiveType.events:
+      result = 'service';
+      break;
     case PerspectiveType.ocp:
     case PerspectiveType.ocpCloud:
       result = 'project';
@@ -193,6 +220,9 @@ export const getGroupByOptions = (perspective: string) => {
     case PerspectiveType.azureOcp:
       result = [...groupByAzureOptions, ...groupByOcpOptions];
       break;
+    case PerspectiveType.events:
+      result = groupByEventsOptions;
+      break;
     case PerspectiveType.gcp:
       result = groupByGcpOptions;
       break;
@@ -213,12 +243,14 @@ export const getGroupByOptions = (perspective: string) => {
 export const getIsDataAvailable = ({
   awsProviders,
   azureProviders,
+  eventsProviders,
   gcpProviders,
   ocpProviders,
   perspective,
 }: {
   awsProviders: Providers;
   azureProviders: Providers;
+  eventsProviders?: Providers;
   gcpProviders: Providers;
   ocpProviders: Providers;
   perspective: string;
@@ -239,6 +271,11 @@ export const getIsDataAvailable = ({
       isDataAvailable = hasData(azureProviders);
       isCurrentMonthData = hasCurrentMonthData(azureProviders);
       isPreviousMonthData = hasPreviousMonthData(azureProviders);
+      break;
+    case PerspectiveType.events:
+      isDataAvailable = hasData(eventsProviders);
+      isCurrentMonthData = hasCurrentMonthData(eventsProviders);
+      isPreviousMonthData = hasPreviousMonthData(eventsProviders);
       break;
     case PerspectiveType.gcp:
     case PerspectiveType.gcpOcp:
@@ -298,6 +335,9 @@ export const getReportPathsType = (perspective: string) => {
     case PerspectiveType.azureOcp:
       result = ReportPathsType.azureOcp;
       break;
+    case PerspectiveType.events:
+      result = ReportPathsType.events;
+      break;
     case PerspectiveType.gcp:
       result = ReportPathsType.gcp;
       break;
@@ -328,6 +368,8 @@ export const getResourcePathsType = (perspective: string) => {
       return ResourcePathsType.azure;
     case PerspectiveType.azureOcp:
       return ResourcePathsType.azureOcp;
+    case PerspectiveType.events:
+      return ResourcePathsType.events;
     case PerspectiveType.gcp:
       return ResourcePathsType.gcp;
     case PerspectiveType.gcpOcp:
@@ -354,6 +396,8 @@ export const getTagReportPathsType = (perspective: string) => {
       return TagPathsType.azure;
     case PerspectiveType.azureOcp:
       return TagPathsType.azureOcp;
+    case PerspectiveType.events:
+      return TagPathsType.events;
     case PerspectiveType.gcp:
       return TagPathsType.gcp;
     case PerspectiveType.gcpOcp:

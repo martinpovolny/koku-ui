@@ -73,6 +73,10 @@ const TagMappingToolbar: React.FC<TagMappingToolbarProps> = ({
               ]
             : []),
           {
+            key: 'Events',
+            name: intl.formatMessage(messages.events),
+          },
+          {
             key: 'OCP',
             name: intl.formatMessage(messages.openShift),
           },

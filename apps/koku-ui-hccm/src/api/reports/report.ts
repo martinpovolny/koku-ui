@@ -66,6 +66,18 @@ export interface ReportAwsInstancesItem {
   vcpu?: ReportValue;
 }
 
+export interface ReportEventsItem extends ReportItem {
+  catalog_item?: string;
+  instance_type?: string;
+  meter?: string;
+  project?: string;
+  project_name?: string;
+  service?: string;
+  tenant?: string;
+  tenant_name?: string;
+  user?: string;
+}
+
 export interface ReportGcpItem extends ReportItem {
   account?: string;
   project?: string;
@@ -125,6 +137,7 @@ export interface ReportData extends ReportOrgData {
     | ReportAwsItem[]
     | ReportAwsInstancesItem[]
     | ReportAzureItem[]
+    | ReportEventsItem[]
     | ReportGcpItem[]
     | ReportOcpItem[]
     | ReportOrgItem[]
@@ -177,6 +190,7 @@ export const enum ReportType {
   network = 'network',
   org = 'org',
   storage = 'storage',
+  usage = 'usage',
   volume = 'volume',
   virtualization = 'virtualization',
 }
@@ -186,6 +200,7 @@ export const enum ReportPathsType {
   awsOcp = 'aws_ocp',
   azure = 'azure',
   azureOcp = 'azure_ocp',
+  events = 'events',
   gcp = 'gcp',
   gcpOcp = 'gcp_ocp',
   ocp = 'ocp',

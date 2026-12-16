@@ -16,6 +16,7 @@ export const costRoutes: NavRoute[] = [
   { path: COST_BASENAME, title: 'Overview' },
   { path: `${COST_BASENAME}/optimizations`, title: 'Optimizations' },
   { path: `${COST_BASENAME}/ocp`, title: 'OpenShift' },
+  { path: `${COST_BASENAME}/events`, title: 'Events' },
   /**
   { path: `${COST_BASENAME}/aws`, title: 'Amazon Web Services' },
   { path: `${COST_BASENAME}/gcp`, title: 'Google Cloud' },

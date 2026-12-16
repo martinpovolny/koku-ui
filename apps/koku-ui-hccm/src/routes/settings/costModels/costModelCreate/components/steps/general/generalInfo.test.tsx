@@ -83,6 +83,7 @@ describe('GeneralInfo', () => {
     );
 
     expect(screen.getByTestId('source-type')).toHaveTextContent('ocp');
+    expect(screen.getByTestId('source-type')).toHaveTextContent('events');
     expect(screen.getByTestId('source-type')).not.toHaveTextContent('aws');
     fireEvent.click(screen.getByTestId('source-type'));
     expect(onSourceTypeChange).toHaveBeenCalledWith('ocp');

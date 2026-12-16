@@ -15,6 +15,8 @@ const CostModelBreakdown = lazy(
 const CostModelCreate = lazy(
   () => import(/* webpackChunkName: "CostModelBreakdown" */ 'routes/settings/costModels/costModelCreate')
 );
+const EventsBreakdown = lazy(() => import(/* webpackChunkName: "eventsBreakdown" */ 'routes/details/eventsBreakdown'));
+const EventsDetails = lazy(() => import(/* webpackChunkName: "eventsDetails" */ 'routes/details/eventsDetails'));
 const Explorer = lazy(() => import(/* webpackChunkName: "explorer" */ 'routes/explorer'));
 const GcpBreakdown = lazy(() => import(/* webpackChunkName: "gcpBreakdown" */ 'routes/details/gcpBreakdown'));
 const GcpDetails = lazy(() => import(/* webpackChunkName: "gcpDetails" */ 'routes/details/gcpDetails'));
@@ -67,6 +69,14 @@ export const routes = {
   costModelCreate: {
     element: userAccess(CostModelCreate),
     path: '/settings/cost-model/create',
+  },
+  eventsBreakdown: {
+    element: userAccess(EventsBreakdown),
+    path: '/events/breakdown',
+  },
+  eventsDetails: {
+    element: userAccess(EventsDetails),
+    path: '/events',
   },
   explorer: {
     element: userAccess(Explorer),

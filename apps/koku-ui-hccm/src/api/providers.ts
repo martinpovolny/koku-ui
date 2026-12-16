@@ -100,6 +100,7 @@ export const enum ProviderType {
   all = 'all',
   aws = 'aws',
   azure = 'azure',
+  events = 'events',
   gcp = 'gcp',
   ocp = 'ocp',
   // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values

@@ -156,7 +156,6 @@ describe('cost sources api', () => {
       limit: 1000,
       name: 'Nise',
       offset: 0,
-      type: 'OCP',
     });
   });
 
@@ -307,7 +306,14 @@ describe('cost sources api', () => {
     assert.equal(response.data.sources[0].id, costSource.uuid);
   });
 
-  it('serves the static OpenShift type and Cost Management application type', async () => {
+  it('maps Events sources to the Events source type id', () => {
+    const record = toSourcesRecord({ ...costSource, name: 'Cost Events', source_type: 'Events' });
+
+    assert.equal(record.source_type_id, '6');
+    assert.equal(record.name, 'Cost Events');
+  });
+
+  it('serves the static OpenShift and Events types and Cost Management application type', async () => {
     const sourceTypes = await sourcesApi.listSourceTypes();
     const appTypes = await api.doLoadAppTypes();
     assert.equal(sourceTypes.data[0].id, '5');
@@ -317,7 +323,9 @@ describe('cost sources api', () => {
       sourceTypes.data[0].schema.authentication[0].fields.map(field => field.name),
       ['source.source_ref']
     );
+    assert.equal(sourceTypes.data[1].id, '6');
+    assert.equal(sourceTypes.data[1].name, 'events');
     assert.equal(appTypes.data[0].id, '2');
-    assert.deepEqual(appTypes.data[0].supported_source_types, ['openshift']);
+    assert.deepEqual(appTypes.data[0].supported_source_types, ['openshift', 'events']);
   });
 });

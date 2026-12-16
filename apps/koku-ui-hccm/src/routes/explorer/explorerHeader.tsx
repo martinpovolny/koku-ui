@@ -40,6 +40,7 @@ import {
   hasGcpAccess,
   isAwsAvailable,
   isAzureAvailable,
+  isEventsAvailable,
   isGcpAvailable,
   isOcpAvailable,
 } from 'utils/userAccess';
@@ -82,6 +83,7 @@ interface ExplorerHeaderOwnProps extends RouterComponentProps, WrappedComponentP
 interface ExplorerHeaderStateProps {
   awsProviders?: Providers;
   azureProviders?: Providers;
+  eventsProviders?: Providers;
   gcpProviders?: Providers;
   isDistributedOverhead?: boolean;
   isExportsToggleEnabled?: boolean;
@@ -130,11 +132,12 @@ class ExplorerHeaderBase extends React.Component<ExplorerHeaderProps, ExplorerHe
 
     const hasAws = this.isAwsAvailable();
     const hasAzure = this.isAzureAvailable();
+    const hasEvents = this.isEventsAvailable();
     const hasGcp = this.isGcpAvailable();
     const hasOcp = this.isOcpAvailable();
 
     // Note: No need to test "OCP on cloud" here, since that requires at least one of the providers below
-    if (!(hasAws || hasAzure || hasGcp || hasOcp)) {
+    if (!(hasAws || hasAzure || hasEvents || hasGcp || hasOcp)) {
       return null;
     }
 
@@ -145,6 +148,7 @@ class ExplorerHeaderBase extends React.Component<ExplorerHeaderProps, ExplorerHe
         hasAwsOcp={this.isAwsOcpAvailable()}
         hasAzure={hasAzure}
         hasAzureOcp={this.isAzureOcpAvailable()}
+        hasEvents={hasEvents}
         hasGcp={hasGcp}
         hasGcpOcp={this.isGcpOcpAvailable()}
         hasOcp={hasOcp}
@@ -193,6 +197,11 @@ class ExplorerHeaderBase extends React.Component<ExplorerHeaderProps, ExplorerHe
   private isAzureOcpAvailable = () => {
     const { azureProviders, ocpProviders, userAccess } = this.props;
     return !isOnPremEnabled && hasAzureAccess(userAccess) && hasCloudProvider(azureProviders, ocpProviders);
+  };
+
+  private isEventsAvailable = () => {
+    const { eventsProviders, userAccess } = this.props;
+    return isEventsAvailable(userAccess, eventsProviders);
   };
 
   private isGcpAvailable = () => {
@@ -250,9 +259,10 @@ class ExplorerHeaderBase extends React.Component<ExplorerHeaderProps, ExplorerHe
     // Note: No need to test OCP on cloud here, since that requires at least one provider
     const noAwsProviders = !this.isAwsAvailable() && providersFetchStatus === FetchStatus.complete;
     const noAzureProviders = !this.isAzureAvailable() && providersFetchStatus === FetchStatus.complete;
+    const noEventsProviders = !this.isEventsAvailable() && providersFetchStatus === FetchStatus.complete;
     const noGcpProviders = !this.isGcpAvailable() && providersFetchStatus === FetchStatus.complete;
     const noOcpProviders = !this.isOcpAvailable() && providersFetchStatus === FetchStatus.complete;
-    const noProviders = noAwsProviders && noAzureProviders && noGcpProviders && noOcpProviders;
+    const noProviders = noAwsProviders && noAzureProviders && noEventsProviders && noGcpProviders && noOcpProviders;
 
     const groupByOptions = getGroupByOptions(perspective);
     const orgPathsType = getOrgReportPathsType(perspective);
@@ -402,6 +412,7 @@ const mapStateToProps = createMapStateToProps<ExplorerHeaderOwnProps, ExplorerHe
     return {
       awsProviders: filterProviders(providers, ProviderType.aws),
       azureProviders: filterProviders(providers, ProviderType.azure),
+      eventsProviders: filterProviders(providers, ProviderType.events),
       gcpProviders: filterProviders(providers, ProviderType.gcp),
       isExportsToggleEnabled: FeatureToggleSelectors.selectIsExportsToggleEnabled(state),
       ocpProviders: filterProviders(providers, ProviderType.ocp),

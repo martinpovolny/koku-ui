@@ -2,6 +2,7 @@ import { runResource as runAwsOcpResource } from './awsOcpResource';
 import { runResource as runAwsResource } from './awsResource';
 import { runResource as runAzureOcpResource } from './azureOcpResource';
 import { runResource as runAzureResource } from './azureResource';
+import { runResource as runEventsResource } from './eventsResource';
 import { runResource as runGcpOcpResource } from './gcpOcpResource';
 import { runResource as runGcpResource } from './gcpResource';
 import { runResource as runOcpCloudResource } from './ocpCloudResource';
@@ -17,6 +18,7 @@ export function isResourceTypeValid(resourcePathsType: ResourcePathsType, resour
     resourcePathsType === ResourcePathsType.awsOcp ||
     resourcePathsType === ResourcePathsType.azure ||
     resourcePathsType === ResourcePathsType.azureOcp ||
+    resourcePathsType === ResourcePathsType.events ||
     resourcePathsType === ResourcePathsType.gcp ||
     resourcePathsType === ResourcePathsType.gcpOcp ||
     resourcePathsType === ResourcePathsType.ocp ||
@@ -27,10 +29,13 @@ export function isResourceTypeValid(resourcePathsType: ResourcePathsType, resour
       case ResourceType.aws_category:
       case ResourceType.aws_ec2_instance:
       case ResourceType.aws_ec2_os:
+      case ResourceType.catalogItem:
       case ResourceType.cluster:
       case ResourceType.gcpProject:
       case ResourceType.gpuModel:
       case ResourceType.gpuVendor:
+      case ResourceType.instanceType:
+      case ResourceType.meter:
       case ResourceType.node:
       case ResourceType.payerTenantId:
       case ResourceType.productService:
@@ -40,6 +45,8 @@ export function isResourceTypeValid(resourcePathsType: ResourcePathsType, resour
       case ResourceType.service:
       case ResourceType.serviceName:
       case ResourceType.subscriptionGuid:
+      case ResourceType.tenant:
+      case ResourceType.user:
       case ResourceType.virtualization:
         result = true;
         break;
@@ -62,6 +69,9 @@ export function runResource(resourcePathsType: ResourcePathsType, resourceType: 
       break;
     case ResourcePathsType.azureOcp:
       result = runAzureOcpResource(resourceType, query);
+      break;
+    case ResourcePathsType.events:
+      result = runEventsResource(resourceType, query);
       break;
     case ResourcePathsType.gcp:
       result = runGcpResource(resourceType, query);

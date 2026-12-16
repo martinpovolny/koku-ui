@@ -23,6 +23,9 @@ const PageTitleBase: React.FC<PageTitleProps> = ({ children = null, intl }) => {
         return messages.pageTitleAzure;
       case formatPath(routes.costModelBreakdown.basePath):
         return messages.pageTitleCostModels;
+      case formatPath(routes.eventsBreakdown.path):
+      case formatPath(routes.eventsDetails.path):
+        return messages.pageTitleEvents;
       case formatPath(routes.explorer.path):
         return messages.pageTitleExplorer;
       case formatPath(routes.gcpBreakdown.path):

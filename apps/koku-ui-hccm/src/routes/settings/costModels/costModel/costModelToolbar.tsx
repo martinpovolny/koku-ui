@@ -84,6 +84,10 @@ const CostModelToolbar: React.FC<CostModelToolbarProps> = ({
               ]
             : []),
           {
+            key: 'events',
+            name: intl.formatMessage(messages.events),
+          },
+          {
             key: 'ocp',
             name: intl.formatMessage(messages.openShift),
           },

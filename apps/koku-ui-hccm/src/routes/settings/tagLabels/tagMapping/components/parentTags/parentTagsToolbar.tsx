@@ -65,6 +65,10 @@ const ParentTagsToolbar: React.FC<ParentTagsToolbarProps> = ({
               ]
             : []),
           {
+            key: 'Events',
+            name: intl.formatMessage(messages.events),
+          },
+          {
             key: 'OCP',
             name: intl.formatMessage(messages.openShift),
           },

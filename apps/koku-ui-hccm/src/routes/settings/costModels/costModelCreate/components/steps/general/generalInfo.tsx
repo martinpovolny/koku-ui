@@ -53,10 +53,16 @@ const allSourceTypeOptions = [
     label: messages.costModelsWizardOnboardOcp,
     value: ProviderType.ocp,
   },
+  {
+    label: messages.events,
+    value: ProviderType.events,
+  },
 ];
 
 const getSourceTypeOptions = () =>
-  isOnPremEnabled ? allSourceTypeOptions.filter(option => option.value === ProviderType.ocp) : allSourceTypeOptions;
+  isOnPremEnabled
+    ? allSourceTypeOptions.filter(option => option.value === ProviderType.ocp || option.value === ProviderType.events)
+    : allSourceTypeOptions;
 
 const GeneralInfo: React.FC<GeneralInfoProps> = ({
   currency,

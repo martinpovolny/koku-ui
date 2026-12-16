@@ -360,6 +360,10 @@ export function initReportItems({ idKey, isDateMap, itemMap, report, type, val }
       label = val.subscription_name;
     } else if (itemLabelKey === 'resource_id' && val?.instance_name) {
       label = val.instance_name;
+    } else if (itemLabelKey === 'tenant' && val?.tenant_name) {
+      label = val.tenant_name;
+    } else if (itemLabelKey === 'project' && val?.project_name) {
+      label = val.project_name;
     } else if (val[itemLabelKey] instanceof Object) {
       label = val[itemLabelKey].value;
     } else {

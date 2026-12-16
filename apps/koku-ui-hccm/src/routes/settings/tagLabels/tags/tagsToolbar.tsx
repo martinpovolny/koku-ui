@@ -123,6 +123,10 @@ const TagsToolbar: React.FC<TagsToolbarProps> = ({
               ]
             : []),
           {
+            key: 'Events',
+            name: intl.formatMessage(messages.events),
+          },
+          {
             key: 'OCP',
             name: intl.formatMessage(messages.openShift),
           },

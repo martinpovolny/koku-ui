@@ -161,8 +161,11 @@ const messages = defineMessages({
       '{groupBy, select, ' +
       'account {Back to {value} account details} ' +
       'aws_category {Back to {value} cost category details} ' +
+      'catalog_item {Back to {value} catalog item details} ' +
       'cluster {Back to {value} cluster details} ' +
       'gcp_project {Back to {value} Google Cloud project details} ' +
+      'instance_type {Back to {value} instance type details} ' +
+      'meter {Back to {value} meter details} ' +
       'node {Back to {value} node details} ' +
       'org_unit_id {Back to {value} organizational unit details} ' +
       'payer_tenant_id {Back to {value} account details} ' +
@@ -174,6 +177,8 @@ const messages = defineMessages({
       'service_name {Back to {value} service details} ' +
       'subscription_guid {Back to {value} account details} ' +
       'tag {Back to {value} tag details} ' +
+      'tenant {Back to {value} tenant details} ' +
+      'user {Back to {value} user details} ' +
       'other {}}',
     description: 'Back to {value} {groupBy} details',
     id: 'breakdownBackToDetails',
@@ -198,6 +203,7 @@ const messages = defineMessages({
       '{value, select, ' +
       'aws {Amazon Web Services} ' +
       'azure {Microsoft Azure} ' +
+      'events {Events} ' +
       'gcp {Google Cloud} ' +
       'ocp {OpenShift} ' +
       'other {}}',
@@ -219,8 +225,11 @@ const messages = defineMessages({
       '{value, select, ' +
       'account {Cost breakdown by accounts} ' +
       'aws_category {Cost breakdown by category} ' +
+      'catalog_item {Cost breakdown by catalog items} ' +
       'cluster {Cost breakdown by clusters} ' +
       'gcp_project {Cost breakdown by Google Cloud projects} ' +
+      'instance_type {Cost breakdown by instance types} ' +
+      'meter {Cost breakdown by meters} ' +
       'node {Cost breakdown by Node} ' +
       'org_unit_id {Cost breakdown by organizational units} ' +
       'payer_tenant_id {Cost breakdown by accounts} ' +
@@ -234,6 +243,8 @@ const messages = defineMessages({
       'storageclass {Storage cost breakdown by type} ' +
       'subscription_guid {Cost breakdown by accounts} ' +
       'tag {Cost breakdown by tags} ' +
+      'tenant {Cost breakdown by tenants} ' +
+      'user {Cost breakdown by users} ' +
       'other {}}',
     description: 'Cost by {value}',
     id: 'breakdownSummaryTitle',
@@ -937,6 +948,7 @@ const messages = defineMessages({
       '{value, select, ' +
       'aws {Select from the following Amazon Web Services integrations:} ' +
       'azure {Select from the following Microsoft Azure integrations:} ' +
+      'events {Select from the following Events integrations:} ' +
       'gcp {Select from the following Google Cloud integrations:} ' +
       'ocp {Select from the following Red Hat OpenShift integrations:} ' +
       'other {}}',
@@ -1840,6 +1852,7 @@ const messages = defineMessages({
       'active_rate {Active rate} ' +
       'aws_category {Cost category names} ' +
       'base_currency {Base currency} ' +
+      'catalog_item {Catalog item names} ' +
       'cluster {Cluster names} ' +
       'cost_model {Cost model assigned} ' +
       'cost_models {Assigned cost models} ' +
@@ -1858,6 +1871,7 @@ const messages = defineMessages({
       'last_updated {Last updates} ' +
       'measurement {Measurement} ' +
       'memory {Memory} ' +
+      'meter {Meter names} ' +
       'metric {Metric} ' +
       'name {Name} ' +
       'node {Node names} ' +
@@ -1884,7 +1898,9 @@ const messages = defineMessages({
       'tags {Tags} ' +
       'tag_key {Tag keys} ' +
       'target_currency {Target currency} ' +
+      'tenant {Tenant names} ' +
       'usage {Usage} ' +
+      'user {User names} ' +
       'vcpu {vCPU} ' +
       'vm_name {Virtual machine names} ' +
       'other {}}',
@@ -1896,8 +1912,11 @@ const messages = defineMessages({
       '{groupBy, select, ' +
       'account {{name} accounts} ' +
       'aws_category {{name} cost categories} ' +
+      'catalog_item {{name} catalog items} ' +
       'cluster {{name} clusters} ' +
       'gcp_project {{name} Google Cloud projects} ' +
+      'instance_type {{name} instance types} ' +
+      'meter {{name} meters} ' +
       'node {{name} nodes} ' +
       'org_unit_id {{name} organizational units} ' +
       'payer_tenant_id {{name} accounts} ' +
@@ -1910,6 +1929,8 @@ const messages = defineMessages({
       'storageclass{{name} storage types} ' +
       'subscription_guid {{name} accounts} ' +
       'tag {{name} tags} ' +
+      'tenant {{name} tenants} ' +
+      'user {{name} users} ' +
       'other {}}',
     description: ', {value} more...',
     id: 'detailsSummaryModalTitle',
@@ -1954,8 +1975,11 @@ const messages = defineMessages({
       '{value, select, ' +
       'account {View all accounts} ' +
       'aws_category {View all cost categories} ' +
+      'catalog_item {View all catalog items} ' +
       'cluster {View all clusters} ' +
       'gcp_project {View all Google Cloud projects} ' +
+      'instance_type {View all instance types} ' +
+      'meter {View all meters} ' +
       'node {View all nodes} ' +
       'org_unit_id {View all organizational units} ' +
       'payer_tenant_id {View all accounts} ' +
@@ -1968,6 +1992,8 @@ const messages = defineMessages({
       'storageclass {View all storage types} ' +
       'subscription_guid {View all accounts} ' +
       'tag {View all tags} ' +
+      'tenant {View all tenants} ' +
+      'user {View all users} ' +
       'other {}}',
     description: 'View all {value}',
     id: 'detailsViewAll',
@@ -2222,6 +2248,46 @@ const messages = defineMessages({
     description: 'Exchange rate',
     id: 'exchangeRate',
   },
+  events: {
+    defaultMessage: 'Events',
+    description: 'Events',
+    id: 'events',
+  },
+  eventsCostTitle: {
+    defaultMessage: 'Events cost',
+    description: 'Events cost',
+    id: 'eventsCostTitle',
+  },
+  eventsCostTrendTitle: {
+    defaultMessage: 'Events cumulative cost comparison ({units})',
+    description: 'Events cumulative cost comparison ({units})',
+    id: 'eventsCostTrendTitle',
+  },
+  eventsDailyCostTrendTitle: {
+    defaultMessage: 'Events daily cost comparison ({units})',
+    description: 'Events daily cost comparison ({units})',
+    id: 'eventsDailyCostTrendTitle',
+  },
+  eventsDetailsTitle: {
+    defaultMessage: 'Events details',
+    description: 'Events details',
+    id: 'eventsDetailsTitle',
+  },
+  eventsInfrastructureTitle: {
+    defaultMessage: 'Infrastructure cost',
+    description: 'Events infrastructure cost',
+    id: 'eventsInfrastructureTitle',
+  },
+  eventsSupplementaryTitle: {
+    defaultMessage: 'Supplementary cost',
+    description: 'Events supplementary cost',
+    id: 'eventsSupplementaryTitle',
+  },
+  eventsUsageTitle: {
+    defaultMessage: 'Metered usage',
+    description: 'Events metered usage',
+    id: 'eventsUsageTitle',
+  },
   exchangeRateAdd: {
     defaultMessage: 'Create exchange rate',
     description: 'Create exchange rate',
@@ -2353,6 +2419,7 @@ const messages = defineMessages({
       'aws_ocp {Amazon Web Services filtered by OpenShift - Top 5 Costliest} ' +
       'azure {Microsoft Azure - Top 5 Costliest} ' +
       'azure_ocp {Microsoft Azure filtered by OpenShift - Top 5 Costliest} ' +
+      'events {Events - Top 5 Costliest} ' +
       'gcp {Google Cloud - Top 5 Costliest} ' +
       'gcp_ocp {Google Cloud filtered by OpenShift - Top 5 Costliest} ' +
       'ocp {All OpenShift - Top 5 Costliest} ' +
@@ -2412,10 +2479,13 @@ const messages = defineMessages({
       '{groupBy, select, ' +
       'account {{resolution, select, daily {{provider}_accounts_daily_{startDate}_{endDate}} monthly {{provider}_accounts_monthly_{startDate}_{endDate}} other {}}} ' +
       'aws_category {{resolution, select, daily {{provider}_cost_category_daily_{startDate}_{endDate}} monthly {{provider}_cost_category_monthly_{startDate}_{endDate}} other {}}} ' +
+      'catalog_item {{resolution, select, daily {{provider}_catalog-items_daily_{startDate}_{endDate}} monthly {{provider}_catalog-items_monthly_{startDate}_{endDate}} other {}}} ' +
       'cluster {{resolution, select, daily {{provider}_clusters_daily_{startDate}_{endDate}} monthly {{provider}_clusters_monthly_{startDate}_{endDate}} other {}}} ' +
       'currency {static_exchange_rates_{date}} ' +
       'gcp_project {{resolution, select, daily {{provider}_gcp-projects_daily_{startDate}_{endDate}} monthly {{provider}_gcp-projects_monthly_{startDate}_{endDate}} other {}}} ' +
       'instance {{resolution, select, daily {{provider}_instances_daily_{startDate}_{endDate}} monthly {{provider}_instances_monthly_{startDate}_{endDate}} other {}}} ' +
+      'instance_type {{resolution, select, daily {{provider}_instance-types_daily_{startDate}_{endDate}} monthly {{provider}_instance-types_monthly_{startDate}_{endDate}} other {}}} ' +
+      'meter {{resolution, select, daily {{provider}_meters_daily_{startDate}_{endDate}} monthly {{provider}_meters_monthly_{startDate}_{endDate}} other {}}} ' +
       'node {{resolution, select, daily {{provider}_node_daily_{startDate}_{endDate}} monthly {{provider}_node_monthly_{startDate}_{endDate}} other {}}} ' +
       'org_unit_id {{resolution, select, daily {{provider}_orgs_daily_{startDate}_{endDate}} monthly {{provider}_orgs_monthly_{startDate}_{endDate}} other {}}} ' +
       'payer_tenant_id {{resolution, select, daily {{provider}_accounts_daily_{startDate}_{endDate}} monthly {{provider}_accounts_monthly_{startDate}_{endDate}} other {}}} ' +
@@ -2428,6 +2498,8 @@ const messages = defineMessages({
       'service_name {{resolution, select, daily {{provider}_services_daily_{startDate}_{endDate}} monthly {{provider}_services_monthly_{startDate}_{endDate}} other {}}} ' +
       'subscription_guid {{resolution, select, daily {{provider}_accounts_daily_{startDate}_{endDate}} monthly {{provider}_accounts_monthly_{startDate}_{endDate}} other {}}} ' +
       'tag {{resolution, select, daily {{provider}_tags_daily_{startDate}_{endDate}} monthly {{provider}_tags_monthly_{startDate}_{endDate}} other {}}} ' +
+      'tenant {{resolution, select, daily {{provider}_tenants_daily_{startDate}_{endDate}} monthly {{provider}_tenants_monthly_{startDate}_{endDate}} other {}}} ' +
+      'user {{resolution, select, daily {{provider}_users_daily_{startDate}_{endDate}} monthly {{provider}_users_monthly_{startDate}_{endDate}} other {}}} ' +
       'other {}}',
     description: 'Export file name',
     id: 'exportFileName',
@@ -2452,9 +2524,12 @@ const messages = defineMessages({
       '{groupBy, select, ' +
       'account {Aggregates of the following accounts will be exported to a .csv file.} ' +
       'aws_category {Aggregates of the following cost categories will be exported to a .csv file.} ' +
+      'catalog_item {Aggregates of the following catalog items will be exported to a .csv file.} ' +
       'cluster {Aggregates of the following clusters will be exported to a .csv file.} ' +
       'gcp_project {Aggregates of the following Google Cloud projects will be exported to a .csv file.} ' +
       'instance {Aggregates of the following instances will be exported to a .csv file.} ' +
+      'instance_type {Aggregates of the following instance types will be exported to a .csv file.} ' +
+      'meter {Aggregates of the following meters will be exported to a .csv file.} ' +
       'node {Aggregates of the following nodes will be exported to a .csv file.} ' +
       'org_unit_id {Aggregates of the following organizational units will be exported to a .csv file.} ' +
       'payer_tenant_id {Aggregates of the following accounts will be exported to a .csv file.} ' +
@@ -2466,6 +2541,8 @@ const messages = defineMessages({
       'service_name {Aggregates of the following services will be exported to a .csv file.} ' +
       'subscription_guid {Aggregates of the following accounts will be exported to a .csv file.} ' +
       'tag {Aggregates of the following tags will be exported to a .csv file.} ' +
+      'tenant {Aggregates of the following tenants will be exported to a .csv file.} ' +
+      'user {Aggregates of the following users will be exported to a .csv file.} ' +
       'other {}}',
     description: 'Export heading',
     id: 'exportHeading',
@@ -2475,18 +2552,23 @@ const messages = defineMessages({
       '{groupBy, select, ' +
       'account {{provider, select, aws {Amazon Web Services grouped by Account} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Account} azure {Microsoft Azure grouped by Account} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Account} gcp {Google Cloud grouped by Account} gcp_ocp {Google Cloud filtered by OpenShift grouped by Account} ocp {OpenShift grouped by Account} ocp_cloud {All cloud filtered by OpenShift grouped by Account} other {}}} ' +
       'aws_category {{provider, select, aws {Amazon Web Services grouped by Cost category} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Cost category} azure {Microsoft Azure grouped by Cost category} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Cost category} gcp {Google Cloud grouped by Cost category} gcp_ocp {Google Cloud filtered by OpenShift grouped by Cost category} ocp {OpenShift grouped by Cost category} ocp_cloud {All cloud filtered by OpenShift grouped by Cost category} other {}}} ' +
+      'catalog_item {{provider, select, events {Events grouped by Catalog item} other {}}} ' +
       'cluster {{provider, select, aws {Amazon Web Services grouped by Cluster} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Cluster} azure {Microsoft Azure grouped by Cluster} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Cluster} gcp {Google Cloud grouped by Cluster} gcp_ocp {Google Cloud filtered by OpenShift grouped by Cluster} ocp {OpenShift grouped by Cluster} ocp_cloud {All cloud filtered by OpenShift grouped by Cluster} other {}}} ' +
       'gcp_project {{provider, select, aws {Amazon Web Services grouped by Google Cloud Project} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Google Cloud Project} azure {Microsoft Azure grouped by Google Cloud Project} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Google Cloud Project} gcp {Google Cloud grouped by Google Cloud Project} gcp_ocp {Google Cloud filtered by OpenShift grouped by Google Cloud Project} ocp {OpenShift grouped by Google Cloud Project} ocp_cloud {All cloud filtered by OpenShift grouped by Google Cloud Project} other {}}} ' +
       'instance {{provider, select, aws {Amazon Web Services grouped by instance} aws_ocp {Amazon Web Services filtered by OpenShift grouped by instance} azure {Microsoft Azure grouped by instance} azure_ocp {Microsoft Azure filtered by OpenShift grouped by instance} gcp {Google Cloud grouped by instance} gcp_ocp {Google Cloud filtered by OpenShift grouped by instance} ocp {OpenShift grouped by instance} ocp_cloud {All cloud filtered by OpenShift grouped by instance} other {}}} ' +
+      'instance_type {{provider, select, events {Events grouped by Instance type} other {}}} ' +
+      'meter {{provider, select, events {Events grouped by Meter} other {}}} ' +
       'node {{provider, select, aws {Amazon Web Services grouped by Node} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Node} azure {Microsoft Azure grouped by Node} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Node} gcp {Google Cloud grouped by Node} gcp_ocp {Google Cloud filtered by OpenShift grouped by Node} ocp {OpenShift grouped by Node} ocp_cloud {All cloud filtered by OpenShift grouped by Node} other {}}} ' +
       'org_unit_id {{provider, select, aws {Amazon Web Services grouped by Organizational unit} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Organizational unit} azure {Microsoft Azure grouped by Organizational unit} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Organizational unit} gcp {Google Cloud grouped by Organizational unit} gcp_ocp {Google Cloud filtered by OpenShift grouped by Organizational unit} ocp {OpenShift grouped by Organizational unit} ocp_cloud {All cloud filtered by OpenShift grouped by Organizational unit} other {}}} ' +
-      'project {{provider, select, aws {Amazon Web Services grouped by Project} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Project} azure {Microsoft Azure grouped by Project} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Project} gcp {Google Cloud grouped by Project} gcp_ocp {Google Cloud filtered by OpenShift grouped by Project} ocp {OpenShift grouped by Project} ocp_cloud {All cloud filtered by OpenShift grouped by Project} other {}}} ' +
+      'project {{provider, select, aws {Amazon Web Services grouped by Project} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Project} azure {Microsoft Azure grouped by Project} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Project} events {Events grouped by Project} gcp {Google Cloud grouped by Project} gcp_ocp {Google Cloud filtered by OpenShift grouped by Project} ocp {OpenShift grouped by Project} ocp_cloud {All cloud filtered by OpenShift grouped by Project} other {}}} ' +
       'region {{provider, select, aws {Amazon Web Services grouped by Region} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Region} azure {Microsoft Azure grouped by Region} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Region} gcp {Google Cloud grouped by Region} gcp_ocp {Google Cloud filtered by OpenShift grouped by Region} ocp {OpenShift grouped by Region} ocp_cloud {All cloud filtered by OpenShift grouped by Region} other {}}} ' +
       'resource_location {{provider, select, aws {Amazon Web Services grouped by Region} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Region} azure {Microsoft Azure grouped by Region} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Region} gcp {Google Cloud grouped by Region} gcp_ocp {Google Cloud filtered by OpenShift grouped by Region} ocp {OpenShift grouped by Region} ocp_cloud {All cloud filtered by OpenShift grouped by Region} other {}}} ' +
-      'service {{provider, select, aws {Amazon Web Services grouped by Service} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Service} azure {Microsoft Azure grouped by Service} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Service} gcp {Google Cloud grouped by Service} gcp_ocp {Google Cloud filtered by OpenShift grouped by Service} ocp {OpenShift grouped by Service} ocp_cloud {All cloud filtered by OpenShift grouped by Service} other {}}} ' +
+      'service {{provider, select, aws {Amazon Web Services grouped by Service} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Service} azure {Microsoft Azure grouped by Service} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Service} events {Events grouped by Service} gcp {Google Cloud grouped by Service} gcp_ocp {Google Cloud filtered by OpenShift grouped by Service} ocp {OpenShift grouped by Service} ocp_cloud {All cloud filtered by OpenShift grouped by Service} other {}}} ' +
       'service_name {{provider, select, aws {Amazon Web Services grouped by Service} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Service} azure {Microsoft Azure grouped by Service} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Service} gcp {Google Cloud grouped by Service} gcp_ocp {Google Cloud filtered by OpenShift grouped by Service} ocp {OpenShift grouped by Service} ocp_cloud {All cloud filtered by OpenShift grouped by Service} other {}}} ' +
       'subscription_guid {{provider, select, aws {Amazon Web Services grouped by Account} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Account} azure {Microsoft Azure grouped by Account} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Account} gcp {Google Cloud grouped by Account} gcp_ocp {Google Cloud filtered by OpenShift grouped by Account} ocp {OpenShift grouped by Account} ocp_cloud {All cloud filtered by OpenShift grouped by Account} other {}}} ' +
-      'tag {{provider, select, aws {Amazon Web Services grouped by Tag} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Tag} azure {Microsoft Azure grouped by Tag} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Tag} gcp {Google Cloud grouped by Tag} gcp_ocp {Google Cloud filtered by OpenShift grouped by Tag} ocp {OpenShift grouped by Tag} ocp_cloud {All cloud filtered by OpenShift grouped by Tag} other {}}} ' +
+      'tag {{provider, select, aws {Amazon Web Services grouped by Tag} aws_ocp {Amazon Web Services filtered by OpenShift grouped by Tag} azure {Microsoft Azure grouped by Tag} azure_ocp {Microsoft Azure filtered by OpenShift grouped by Tag} events {Events grouped by Tag} gcp {Google Cloud grouped by Tag} gcp_ocp {Google Cloud filtered by OpenShift grouped by Tag} ocp {OpenShift grouped by Tag} ocp_cloud {All cloud filtered by OpenShift grouped by Tag} other {}}} ' +
+      'tenant {{provider, select, events {Events grouped by Tenant} other {}}} ' +
+      'user {{provider, select, events {Events grouped by User} other {}}} ' +
       'other {}}',
     description: 'Export name',
     id: 'exportName',
@@ -2511,10 +2593,13 @@ const messages = defineMessages({
       '{groupBy, select, ' +
       'account {Selected accounts ({count})} ' +
       'aws_category {Selected cost categories ({count})} ' +
+      'catalog_item {Selected catalog items ({count})} ' +
       'cluster {Selected clusters ({count})} ' +
       'currency {Exchange rates for currencies ({count})} ' +
       'gcp_project {Selected Google Cloud projects ({count})} ' +
       'instance {Selected instances ({count})} ' +
+      'instance_type {Selected instance types ({count})} ' +
+      'meter {Selected meters ({count})} ' +
       'node {Selected nodes ({count})} ' +
       'org_unit_id {Selected organizational units ({count})} ' +
       'payer_tenant_id {Selected accounts ({count})} ' +
@@ -2526,6 +2611,8 @@ const messages = defineMessages({
       'service_name {Selected services ({count})} ' +
       'subscription_guid {Selected accounts ({count})} ' +
       'tag {Selected tags ({count})} ' +
+      'tenant {Selected tenants ({count})} ' +
+      'user {Selected users ({count})} ' +
       'vm_name {Selected virtual machines ({count})}' +
       'other {}}',
     description: 'Selected items for export',
@@ -2600,11 +2687,14 @@ const messages = defineMessages({
       '{value, select, ' +
       'account {Input for account name} ' +
       'aws_category {Input for cost category name} ' +
+      'catalog_item {Input for catalog item name} ' +
       'cluster {Input for cluster name} ' +
       'description {Input for description} ' +
       'gcp_project {Input for Google Cloud project name} ' +
       'gpu_model {Input for GPU model} ' +
       'gpu_vendor {Input for GPU vendor} ' +
+      'instance_type {Input for instance type} ' +
+      'meter {Input for meter name} ' +
       'name {Input for name} ' +
       'node {Input for node name} ' +
       'org_unit_id {Input for organizational unit name} ' +
@@ -2622,6 +2712,8 @@ const messages = defineMessages({
       'tag_key {Input for tag key} ' +
       'tag_key_child {Input for child tag key} ' +
       'tag_key_parent {Input for parent tag key} ' +
+      'tenant {Input for tenant name} ' +
+      'user {Input for user name} ' +
       'other {}}',
     description: 'Input for {value} name',
     id: 'filterByInputAriaLabel',
@@ -2641,6 +2733,7 @@ const messages = defineMessages({
       '{value, select, ' +
       'account {Filter by account} ' +
       'aws_category {Filter by cost category} ' +
+      'catalog_item {Filter by catalog item} ' +
       'cluster {Filter by cluster} ' +
       'container {Filter by container} ' +
       'currency {Filter by currency} ' +
@@ -2650,6 +2743,8 @@ const messages = defineMessages({
       'gpu_vendor {Filter by GPU vendor} ' +
       'group {Filter by group} ' +
       'instance {Filter by instance} ' +
+      'instance_type {Filter by instance type} ' +
+      'meter {Filter by meter} ' +
       'name {Filter by name} ' +
       'node {Filter by node} ' +
       'operating_system {Filter by operating system} ' +
@@ -2670,6 +2765,8 @@ const messages = defineMessages({
       'tag_key {Filter by tag key} ' +
       'tag_key_child {Filter by child tag key} ' +
       'tag_key_parent {Filter by parent tag key} ' +
+      'tenant {Filter by tenant} ' +
+      'user {Filter by user} ' +
       'vm_name {Filter by virtual machine} ' +
       'workload {Filter by workload name} ' +
       'workload_type {Filter by workload type} ' +
@@ -2697,6 +2794,7 @@ const messages = defineMessages({
       '{value, select, ' +
       'account {Account} ' +
       'aws_category {Cost category} ' +
+      'catalog_item {Catalog item} ' +
       'cluster {Cluster} ' +
       'cost_type {Cost type} ' +
       'container {Container} ' +
@@ -2708,7 +2806,9 @@ const messages = defineMessages({
       'gpu_vendor {GPU vendor} ' +
       'group {Group} ' +
       'instance {Instance} ' +
+      'instance_type {Instance type} ' +
       'measurement {Measurement} ' +
+      'meter {Meter} ' +
       'metric {Metric} ' +
       'name {Name} ' +
       'node {Node} ' +
@@ -2730,6 +2830,8 @@ const messages = defineMessages({
       'tag_key {Tag key} ' +
       'tag_key_child {Child tag Key} ' +
       'tag_key_parent {Parent tag Key} ' +
+      'tenant {Tenant} ' +
+      'user {User} ' +
       'vm_name {Virtual machine}' +
       'workload {Workload name} ' +
       'workload_type {Workload type} ' +
@@ -2822,8 +2924,11 @@ const messages = defineMessages({
       '{value, select, ' +
       'account {{count, plural, one {All account} other {All accounts}}} ' +
       'aws_category {{count, plural, one {All cost category} other {All cost categories}}} ' +
+      'catalog_item {{count, plural, one {All catalog item} other {All catalog items}}} ' +
       'cluster {{count, plural, one {All cluster} other {All clusters}}} ' +
       'gcp_project {{count, plural, one {All Google Cloud project} other {All Google Cloud projects}}} ' +
+      'instance_type {{count, plural, one {All instance type} other {All instance types}}} ' +
+      'meter {{count, plural, one {All meter} other {All meters}}} ' +
       'node {{count, plural, one {All node} other {All nodes}}} ' +
       'org_unit_id {{count, plural, one {All organizational unit} other {All organizational units}}} ' +
       'payer_tenant_id {{count, plural, one {All account} other {All accounts}}} ' +
@@ -2835,6 +2940,8 @@ const messages = defineMessages({
       'service_name {{count, plural, one {All service} other {All services}}} ' +
       'subscription_guid {{count, plural, one {All account} other {All accounts}}} ' +
       'tag {{count, plural, one {All tag} other {All tags}}} ' +
+      'tenant {{count, plural, one {All tenant} other {All tenants}}} ' +
+      'user {{count, plural, one {All user} other {All users}}} ' +
       'other {}}',
     description: 'All group by value',
     id: 'groupByAll',
@@ -2849,8 +2956,11 @@ const messages = defineMessages({
       '{value, select, ' +
       'account {{count, plural, one {Top account} other {Top accounts}}} ' +
       'aws_category {{count, plural, one {Top cost category} other {Top cost categories}}} ' +
+      'catalog_item {{count, plural, one {Top catalog item} other {Top catalog items}}} ' +
       'cluster {{count, plural, one {Top cluster} other {Top clusters}}} ' +
       'gcp_project {{count, plural, one {Top Google Cloud project} other {Top Google Cloud projects}}} ' +
+      'instance_type {{count, plural, one {Top instance type} other {Top instance types}}} ' +
+      'meter {{count, plural, one {Top meter} other {Top meters}}} ' +
       'node {{count, plural, one {Top node} other {Top node}}} ' +
       'org_unit_id {{count, plural, one {Top organizational unit} other {Top organizational units}}} ' +
       'payer_tenant_id {{count, plural, one {Top account} other {Top accounts}}} ' +
@@ -2862,6 +2972,8 @@ const messages = defineMessages({
       'service_name {{count, plural, one {Top service} other {Top services}}} ' +
       'subscription_guid {{count, plural, one {Top account} other {Top accounts}}} ' +
       'tag {{count, plural, one {Top tag} other {Top tags}}} ' +
+      'tenant {{count, plural, one {Top tenant} other {Top tenants}}} ' +
+      'user {{count, plural, one {Top user} other {Top users}}} ' +
       'other {}}',
     description: 'Top group by value',
     id: 'groupByTop',
@@ -2871,8 +2983,11 @@ const messages = defineMessages({
       '{groupBy, select, ' +
       'account {Account names} ' +
       'aws_category {Cost category names} ' +
+      'catalog_item {Catalog item names} ' +
       'cluster {Cluster names} ' +
       'gcp_project {Google Cloud project names} ' +
+      'instance_type {Instance type names} ' +
+      'meter {Meter names} ' +
       'node {Node names} ' +
       'org_unit_id {Organizational unit names} ' +
       'payer_tenant_id {Account names} ' +
@@ -2884,6 +2999,8 @@ const messages = defineMessages({
       'service_name {Service names} ' +
       'subscription_guid {Account names} ' +
       'tag {Tag names} ' +
+      'tenant {Tenant names} ' +
+      'user {User names} ' +
       'other {}}',
     description: 'Selected items for export',
     id: 'groupByValueNames',
@@ -2893,8 +3010,11 @@ const messages = defineMessages({
       '{value, select, ' +
       'account {{count, plural, one {account} other {accounts}}} ' +
       'aws_category {{count, plural, one {cost category} other {cost categories}}} ' +
+      'catalog_item {{count, plural, one {catalog item} other {catalog items}}} ' +
       'cluster {{count, plural, one {cluster} other {clusters}}} ' +
       'gcp_project {{count, plural, one {Google Cloud project} other {Google Cloud projects}}} ' +
+      'instance_type {{count, plural, one {instance type} other {instance types}}} ' +
+      'meter {{count, plural, one {meter} other {meters}}} ' +
       'node {{count, plural, one {node} other {node}}} ' +
       'org_unit_id {{count, plural, one {organizational unit} other {organizational units}}} ' +
       'payer_tenant_id {{count, plural, one {account} other {accounts}}} ' +
@@ -2906,6 +3026,8 @@ const messages = defineMessages({
       'service_name {{count, plural, one {service} other {services}}} ' +
       'subscription_guid {{count, plural, one {account} other {accounts}}} ' +
       'tag {{count, plural, one {tag} other {tags}}} ' +
+      'tenant {{count, plural, one {tenant} other {tenants}}} ' +
+      'user {{count, plural, one {user} other {users}}} ' +
       'other {}}',
     description: 'Group by values',
     id: 'groupByValues',
@@ -2915,8 +3037,11 @@ const messages = defineMessages({
       '{value, select, ' +
       'account {{count, plural, one {Account} other {Accounts}}} ' +
       'aws_category {{count, plural, one {Cost category} other {Cost categories}}} ' +
+      'catalog_item {{count, plural, one {Catalog item} other {Catalog items}}} ' +
       'cluster {{count, plural, one {Cluster} other {Clusters}}} ' +
       'gcp_project {{count, plural, one {Google Cloud project} other {Google Cloud projects}}} ' +
+      'instance_type {{count, plural, one {Instance type} other {Instance types}}} ' +
+      'meter {{count, plural, one {Meter} other {Meters}}} ' +
       'node {{count, plural, one {Node} other {Node}}} ' +
       'org_unit_id {{count, plural, one {Organizational unit} other {Organizational units}}} ' +
       'payer_tenant_id {{count, plural, one {Account} other {Accounts}}} ' +
@@ -2928,6 +3053,8 @@ const messages = defineMessages({
       'service_name {{count, plural, one {Service} other {Services}}} ' +
       'subscription_guid {{count, plural, one {Account} other {Accounts}}} ' +
       'tag {{count, plural, one {Tag} other {Tags}}} ' +
+      'tenant {{count, plural, one {Tenant} other {Tenants}}} ' +
+      'user {{count, plural, one {User} other {Users}}} ' +
       'other {}}',
     description: 'Group by values',
     id: 'groupByValuesTitleCase',
@@ -2990,13 +3117,14 @@ const messages = defineMessages({
       'modal {{name} daily usage comparison} ' +
       'network {Network usage comparison} ' +
       'storage {Storage usage comparison} ' +
+      'usage {Metered usage comparison} ' +
       'virtual_machine {Virtual machine usage comparison}' +
       'other {}}',
     description: 'Historical chart titles',
     id: 'historicalChartTitle',
   },
   historicalChartUsageLabel: {
-    defaultMessage: '{value, select, instance_type {hrs} storage {gb-mo} other {}}',
+    defaultMessage: '{value, select, instance_type {hrs} storage {gb-mo} usage {units} other {}}',
     description: 'Historical chart usage labels',
     id: 'historicalChartUsageLabel',
   },
@@ -3487,6 +3615,11 @@ const messages = defineMessages({
     description: 'price lists in cost management',
     id: 'notAuthorizedStatePriceLists',
   },
+  notAuthorizedStateEvents: {
+    defaultMessage: 'Events in cost management',
+    description: 'Events in cost management',
+    id: 'notAuthorizedStateEvents',
+  },
   notAuthorizedStateGcp: {
     defaultMessage: 'Google Cloud in cost management',
     description: 'Google Cloud in cost management',
@@ -3700,6 +3833,11 @@ const messages = defineMessages({
     description: 'Cost management | OpenShift',
     id: 'pageTitleDefault',
   },
+  pageTitleEvents: {
+    defaultMessage: 'Events - Cost management | OpenShift',
+    description: 'Events - Cost management | OpenShift',
+    id: 'pageTitleEvents',
+  },
   pageTitleExplorer: {
     defaultMessage: 'Cost Explorer - Cost management | OpenShift',
     description: 'Cost Explorer - Cost management | OpenShift',
@@ -3776,6 +3914,7 @@ const messages = defineMessages({
       'aws_ocp {Amazon Web Services filtered by OpenShift} ' +
       'azure {Microsoft Azure} ' +
       'azure_ocp {Microsoft Azure filtered by OpenShift} ' +
+      'events {Events} ' +
       'gcp {Google Cloud} ' +
       'gcp_ocp {Google Cloud filtered by OpenShift} ' +
       'ocp {All OpenShift} ' +
@@ -4428,6 +4567,7 @@ const messages = defineMessages({
       '{value, select, ' +
       'aws {Amazon Web Services source:} ' +
       'azure {Microsoft Azure source:} ' +
+      'events {Events source:} ' +
       'gcp {Google Cloud source:} ' +
       'ocp {OpenShift source:} ' +
       'other {}}',
@@ -4444,6 +4584,7 @@ const messages = defineMessages({
       '{value, select, ' +
       'aws {Amazon Web Services} ' +
       'azure {Microsoft Azure} ' +
+      'events {Events} ' +
       'gcp {Google Cloud} ' +
       'ocp {OpenShift} ' +
       'other {}}',

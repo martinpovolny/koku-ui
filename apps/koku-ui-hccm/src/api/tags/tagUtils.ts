@@ -2,6 +2,7 @@ import { runTag as runAwsOcpTag } from './awsOcpTags';
 import { runTag as runAwsTag } from './awsTags';
 import { runTag as runAzureOcpTag } from './azureOcpTags';
 import { runTag as runAzureTag } from './azureTags';
+import { runTag as runEventsTag } from './eventsTags';
 import { runTag as runGcpOcpTag } from './gcpOcpTags';
 import { runTag as runGcpTag } from './gcpTags';
 import { runTag as runOcpCloudTag } from './ocpCloudTags';
@@ -23,6 +24,9 @@ export function runTag(tagPathsType: TagPathsType, tagType: TagType, query: stri
       break;
     case TagPathsType.azureOcp:
       result = runAzureOcpTag(tagType, query);
+      break;
+    case TagPathsType.events:
+      result = runEventsTag(tagType, query);
       break;
     case TagPathsType.gcp:
       result = runGcpTag(tagType, query);

@@ -74,6 +74,21 @@ export const hasCostModelWritePermission = (userAccess: UserAccess) => {
   return hasWritePermission(userAccess, UserAccessType.costModel);
 };
 
+// Returns true if user has access to Events
+export const hasEventsAccess = (userAccess: UserAccess) => {
+  return hasAccess(userAccess, UserAccessType.events);
+};
+
+// Returns true if user has write permission for Events
+export const hasEventsWritePermission = (userAccess: UserAccess) => {
+  return hasWritePermission(userAccess, UserAccessType.events);
+};
+
+// Returns true if user has access to Events and at least one source provider
+export const isEventsAvailable = (userAccess: UserAccess, eventsProviders: Providers) => {
+  return hasEventsAccess(userAccess) && hasProviders(eventsProviders);
+};
+
 // Returns true if user has access to GCP
 export const hasGcpAccess = (userAccess: UserAccess) => {
   return hasAccess(userAccess, UserAccessType.gcp);

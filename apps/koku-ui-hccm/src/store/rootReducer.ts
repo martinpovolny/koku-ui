@@ -2,6 +2,7 @@ import { combineReducers } from 'redux';
 import { accountSettingsReducer, accountSettingsStateKey } from 'store/accountSettings';
 import { awsCostOverviewReducer, awsCostOverviewStateKey } from 'store/breakdown/costOverview/awsCostOverview';
 import { azureCostOverviewReducer, azureCostOverviewStateKey } from 'store/breakdown/costOverview/azureCostOverview';
+import { eventsCostOverviewReducer, eventsCostOverviewStateKey } from 'store/breakdown/costOverview/eventsCostOverview';
 import { gcpCostOverviewReducer, gcpCostOverviewStateKey } from 'store/breakdown/costOverview/gcpCostOverview';
 import { ocpCostOverviewReducer, ocpCostOverviewStateKey } from 'store/breakdown/costOverview/ocpCostOverview';
 import { awsHistoricalDataReducer, awsHistoricalDataStateKey } from 'store/breakdown/historicalData/awsHistoricalData';
@@ -9,6 +10,10 @@ import {
   azureHistoricalDataReducer,
   azureHistoricalDataStateKey,
 } from 'store/breakdown/historicalData/azureHistoricalData';
+import {
+  eventsHistoricalDataReducer,
+  eventsHistoricalDataStateKey,
+} from 'store/breakdown/historicalData/eventsHistoricalData';
 import { gcpHistoricalDataReducer, gcpHistoricalDataStateKey } from 'store/breakdown/historicalData/gcpHistoricalData';
 import { ocpHistoricalDataReducer, ocpHistoricalDataStateKey } from 'store/breakdown/historicalData/ocpHistoricalData';
 import { costModelsReducer, costModelsStateKey } from 'store/costModels';
@@ -17,6 +22,7 @@ import { awsDashboardReducer, awsDashboardStateKey } from 'store/dashboard/awsDa
 import { awsOcpDashboardReducer, awsOcpDashboardStateKey } from 'store/dashboard/awsOcpDashboard';
 import { azureDashboardReducer, azureDashboardStateKey } from 'store/dashboard/azureDashboard';
 import { azureOcpDashboardReducer, azureOcpDashboardStateKey } from 'store/dashboard/azureOcpDashboard';
+import { eventsDashboardReducer, eventsDashboardStateKey } from 'store/dashboard/eventsDashboard';
 import { gcpDashboardReducer, gcpDashboardStateKey } from 'store/dashboard/gcpDashboard';
 import { gcpOcpDashboardReducer, gcpOcpDashboardStateKey } from 'store/dashboard/gcpOcpDashboard';
 import { ocpCloudDashboardReducer, ocpCloudDashboardStateKey } from 'store/dashboard/ocpCloudDashboard';
@@ -55,6 +61,9 @@ export const rootReducer = combineReducers({
   [azureHistoricalDataStateKey]: azureHistoricalDataReducer,
   [costModelsStateKey]: costModelsReducer,
   [currencyStateKey]: currencyReducer,
+  [eventsCostOverviewStateKey]: eventsCostOverviewReducer,
+  [eventsDashboardStateKey]: eventsDashboardReducer,
+  [eventsHistoricalDataStateKey]: eventsHistoricalDataReducer,
   [exportStateKey]: exportReducer,
   [FeatureToggleStateKey]: FeatureToggleReducer,
   [forecastStateKey]: forecastReducer,

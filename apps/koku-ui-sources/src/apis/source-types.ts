@@ -7,7 +7,14 @@ export const SOURCE_TYPE_OCP: SourceType & { id: 'OCP' } = {
   category: 'Red Hat',
 } as const;
 
-export const SOURCE_TYPES = [SOURCE_TYPE_OCP] as const;
+export const SOURCE_TYPE_EVENTS: SourceType & { id: 'Events' } = {
+  id: 'Events',
+  name: 'events',
+  product_name: 'Cost Events',
+  category: 'Red Hat',
+} as const;
+
+export const SOURCE_TYPES = [SOURCE_TYPE_OCP, SOURCE_TYPE_EVENTS] as const;
 
 export type SourceTypeId = (typeof SOURCE_TYPES)[number]['id'];
 

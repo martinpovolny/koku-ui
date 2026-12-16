@@ -61,7 +61,7 @@ import { awsCategoryPrefix, noPrefix, orgUnitIdKey, tagPrefix } from 'utils/prop
 import type { RouterComponentProps } from 'utils/router';
 import { withRouter } from 'utils/router';
 import { getCostDistribution, getCostType, getCurrency } from 'utils/sessionStorage';
-import { isAwsAvailable, isAzureAvailable, isGcpAvailable, isOcpAvailable } from 'utils/userAccess';
+import { isAwsAvailable, isAzureAvailable, isEventsAvailable, isGcpAvailable, isOcpAvailable } from 'utils/userAccess';
 
 import { styles } from './explorer.styles';
 import { ExplorerChart } from './explorerChart';
@@ -89,6 +89,7 @@ interface ExplorerStateProps {
   currency?: string;
   dateRangeType: DateRangeType;
   endDate?: Date;
+  eventsProviders: Providers;
   gcpProviders: Providers;
   isCurrentMonthData?: boolean;
   isDataAvailable?: boolean;
@@ -192,6 +193,9 @@ class Explorer extends React.Component<ExplorerProps, ExplorerState> {
       case PerspectiveType.azure:
       case PerspectiveType.azureOcp:
         providerType = ProviderType.azure;
+        break;
+      case PerspectiveType.events:
+        providerType = ProviderType.events;
         break;
       case PerspectiveType.gcp:
       case PerspectiveType.gcpOcp:
@@ -436,6 +440,11 @@ class Explorer extends React.Component<ExplorerProps, ExplorerState> {
     return isAzureAvailable(userAccess, azureProviders);
   };
 
+  private isEventsAvailable = () => {
+    const { eventsProviders, userAccess } = this.props;
+    return isEventsAvailable(userAccess, eventsProviders);
+  };
+
   private isGcpAvailable = () => {
     const { gcpProviders, userAccess } = this.props;
     return isGcpAvailable(userAccess, gcpProviders);
@@ -473,6 +482,7 @@ class Explorer extends React.Component<ExplorerProps, ExplorerState> {
       currency,
       dateRangeType,
       endDate,
+      eventsProviders,
       gcpProviders,
       intl,
       isCurrentMonthData,
@@ -493,9 +503,10 @@ class Explorer extends React.Component<ExplorerProps, ExplorerState> {
     // Note: No need to test OCP on cloud here, since that requires at least one provider
     const noAwsProviders = !this.isAwsAvailable() && providersFetchStatus === FetchStatus.complete;
     const noAzureProviders = !this.isAzureAvailable() && providersFetchStatus === FetchStatus.complete;
+    const noEventsProviders = !this.isEventsAvailable() && providersFetchStatus === FetchStatus.complete;
     const noGcpProviders = !this.isGcpAvailable() && providersFetchStatus === FetchStatus.complete;
     const noOcpProviders = !this.isOcpAvailable() && providersFetchStatus === FetchStatus.complete;
-    const noProviders = noAwsProviders && noAzureProviders && noGcpProviders && noOcpProviders;
+    const noProviders = noAwsProviders && noAzureProviders && noEventsProviders && noGcpProviders && noOcpProviders;
 
     const isLoading =
       providersFetchStatus === FetchStatus.inProgress || userAccessFetchStatus === FetchStatus.inProgress;
@@ -514,7 +525,13 @@ class Explorer extends React.Component<ExplorerProps, ExplorerState> {
       return <Loading title={title} />;
     } else if (noProviders) {
       return <NoProviders />;
-    } else if (!(hasData(awsProviders) || hasData(azureProviders) || hasData(gcpProviders) || hasData(ocpProviders))) {
+    } else if (!(
+      hasData(awsProviders) ||
+      hasData(azureProviders) ||
+      hasData(eventsProviders) ||
+      hasData(gcpProviders) ||
+      hasData(ocpProviders)
+    )) {
       return <NoData title={title} />;
     }
 
@@ -626,6 +643,7 @@ const mapStateToProps = createMapStateToProps<ExplorerOwnProps, ExplorerStatePro
 
   const awsProviders = filterProviders(providers, ProviderType.aws);
   const azureProviders = filterProviders(providers, ProviderType.azure);
+  const eventsProviders = filterProviders(providers, ProviderType.events);
   const gcpProviders = filterProviders(providers, ProviderType.gcp);
   const ocpProviders = filterProviders(providers, ProviderType.ocp);
 
@@ -642,6 +660,7 @@ const mapStateToProps = createMapStateToProps<ExplorerOwnProps, ExplorerStatePro
   const perspective = getPerspectiveDefault({
     awsProviders,
     azureProviders,
+    eventsProviders,
     gcpProviders,
     ocpProviders,
     queryFromRoute,
@@ -661,6 +680,7 @@ const mapStateToProps = createMapStateToProps<ExplorerOwnProps, ExplorerStatePro
   const { isCurrentMonthData, isDataAvailable, isPreviousMonthData } = getIsDataAvailable({
     awsProviders,
     azureProviders,
+    eventsProviders,
     gcpProviders,
     ocpProviders,
     perspective,
@@ -733,6 +753,7 @@ const mapStateToProps = createMapStateToProps<ExplorerOwnProps, ExplorerStatePro
     currency,
     dateRangeType,
     endDate: end_date,
+    eventsProviders,
     gcpProviders,
     isCurrentMonthData,
     isDataAvailable,

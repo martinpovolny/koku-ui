@@ -7,6 +7,7 @@ import { runExport as runAwsOcpExport } from './awsOcpExport';
 import { runExport as runAzureExport } from './azureExport';
 import { runExport as runAzureOcpExport } from './azureOcpExport';
 import { runExport as runCurrencyExport } from './currencyExport';
+import { runExport as runEventsExport } from './eventsExport';
 import type { ExportPathsType, ExportType } from './export';
 import { runExport as runGcpExport } from './gcpExport';
 import { runExport as runGcpOcpExport } from './gcpOcpExport';
@@ -30,6 +31,9 @@ export function runExport(exportPathsType: ExportPathsType, exportType: ExportTy
       break;
     case SettingsType.currency:
       result = runCurrencyExport(exportType as SettingsType, query);
+      break;
+    case ReportPathsType.events:
+      result = runEventsExport(exportType as ReportType, query);
       break;
     case ReportPathsType.gcp:
       result = runGcpExport(exportType as ReportType, query);

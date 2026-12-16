@@ -14,6 +14,9 @@ export const getSourceType = (sourceType: string) => {
     case 'Azure':
     case 'Azure-local':
       return 'Azure';
+    case 'Events':
+    case 'Events-local':
+      return 'Events';
     case 'OpenShift Container Platform':
     case 'OCP':
       return 'OCP';

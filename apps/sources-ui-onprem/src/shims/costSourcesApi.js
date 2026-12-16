@@ -1,5 +1,6 @@
 const COST_API = '/api/cost-management/v1';
 const OPENSHIFT_SOURCE_TYPE_ID = '5';
+const EVENTS_SOURCE_TYPE_ID = '6';
 const COST_MANAGEMENT_APP_ID = '2';
 const PAUSED_AT_PLACEHOLDER = '1970-01-01T00:00:00.000Z';
 
@@ -35,15 +36,38 @@ const openshiftSourceType = {
   vendor: 'Red Hat',
 };
 
+const eventsSourceType = {
+  category: 'Red Hat',
+  icon_url: '',
+  id: EVENTS_SOURCE_TYPE_ID,
+  name: 'events',
+  product_name: 'Cost Events',
+  schema: {
+    authentication: [
+      {
+        fields: [],
+        name: 'Token',
+        type: 'token',
+      },
+    ],
+    endpoint: {
+      fields: [],
+      hidden: true,
+    },
+  },
+  vendor: 'Red Hat',
+};
+
 const costApplicationType = {
   dependent_applications: [],
   display_name: 'Cost Management',
   id: COST_MANAGEMENT_APP_ID,
   name: '/insights/platform/cost-management',
   supported_authentication_types: {
+    events: ['token'],
     openshift: ['token'],
   },
-  supported_source_types: ['openshift'],
+  supported_source_types: ['openshift', 'events'],
 };
 
 const detailOf = error => {
@@ -96,6 +120,10 @@ const countOf = (body, rows) => {
 };
 
 const isOpenShift = source => source && source.source_type === 'OCP';
+
+const isEvents = source => source && (source.source_type === 'Events' || source.source_type === 'Events-local');
+
+const isSupportedOnPremSource = source => isOpenShift(source) || isEvents(source);
 
 const pipelineComplete = source =>
   ['download', 'processing', 'summary'].every(
@@ -150,7 +178,7 @@ const toSourcesRecord = source => {
     name: source.name,
     paused_at: pausedAt,
     source_ref: sourceRef,
-    source_type_id: OPENSHIFT_SOURCE_TYPE_ID,
+    source_type_id: isEvents(source) ? EVENTS_SOURCE_TYPE_ID : OPENSHIFT_SOURCE_TYPE_ID,
     updated_at: source.updated_timestamp || source.created_timestamp || null,
   };
 };
@@ -271,13 +299,13 @@ const createCostSourcesApi = http => {
   const listCostSources = async ({ limit, offset, name } = {}) => {
     // The Cost list response is cached for an hour. A unique query keeps pause and
     // resume from being overwritten by that cached list.
-    const params = { limit, offset, type: 'OCP', _: Date.now() };
+    const params = { limit, offset, _: Date.now() };
     if (name) {
       params.name = name;
     }
     try {
       const body = await http.get(sourcesCollection, { params });
-      const rows = rowsOf(body).filter(isOpenShift).map(toSourcesRecord);
+      const rows = rowsOf(body).filter(isSupportedOnPremSource).map(toSourcesRecord);
       return { count: countOf(body, rows), rows };
     } catch (error) {
       throw apiError(detailOf(error));
@@ -458,7 +486,7 @@ const createCostSourcesApi = http => {
     listSourceApplications: () => Promise.resolve({ data: [] }),
     listSourceAuthentications: () => Promise.resolve({ data: [] }),
     listSourceEndpoints: () => Promise.resolve({ data: [] }),
-    listSourceTypes: () => Promise.resolve({ data: [openshiftSourceType] }),
+    listSourceTypes: () => Promise.resolve({ data: [openshiftSourceType, eventsSourceType] }),
     pauseApplication: unsupported('pauseApplication'),
     pauseSource: id => setPaused(id, true),
     postGraphQL,
@@ -515,6 +543,7 @@ const createCostSourcesApi = http => {
 
   return {
     COST_MANAGEMENT_APP_ID,
+    EVENTS_SOURCE_TYPE_ID,
     OPENSHIFT_SOURCE_TYPE_ID,
     costApplicationType,
     createCostSourcesApi,
@@ -525,6 +554,7 @@ const createCostSourcesApi = http => {
     doLoadEntities,
     doLoadSource,
     doRemoveSource,
+    eventsSourceType,
     getCostApi,
     getSourcesApi,
     openshiftSourceType,
@@ -567,6 +597,7 @@ const restFilterGenerator = (filterValue = {}, category) => {
 
 module.exports = {
   COST_MANAGEMENT_APP_ID,
+  EVENTS_SOURCE_TYPE_ID,
   OPENSHIFT_SOURCE_TYPE_ID,
   availabilityStatus,
   createCostSourcesApi,

@@ -2,6 +2,7 @@ import { runForecast as runAwsForecast } from './awsForecast';
 import { runForecast as runAwsOcpForecast } from './awsOcpForecast';
 import { runForecast as runAzureForecast } from './azureForecast';
 import { runForecast as runAzureOcpForecast } from './azureOcpForecast';
+import { runForecast as runEventsForecast } from './eventsForecast';
 import type { ForecastType } from './forecast';
 import { ForecastPathsType } from './forecast';
 import { runForecast as runGcpForecast } from './gcpForecast';
@@ -23,6 +24,9 @@ export function runForecast(forecastPathsType: ForecastPathsType, forecastType: 
       break;
     case ForecastPathsType.azureOcp:
       result = runAzureOcpForecast(forecastType, query);
+      break;
+    case ForecastPathsType.events:
+      result = runEventsForecast(forecastType, query);
       break;
     case ForecastPathsType.gcp:
       result = runGcpForecast(forecastType, query);

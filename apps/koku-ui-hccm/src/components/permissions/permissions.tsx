@@ -18,6 +18,7 @@ import {
   hasAwsAccess,
   hasAzureAccess,
   hasCostModelAccess,
+  hasEventsAccess,
   hasGcpAccess,
   hasOcpAccess,
   hasSettingsAccess,
@@ -52,6 +53,7 @@ const PermissionsBase: React.FC<PermissionsProps> = ({
     const aws = hasAwsAccess(userAccess);
     const azure = hasAzureAccess(userAccess);
     const costModel = hasCostModelAccess(userAccess);
+    const events = hasEventsAccess(userAccess);
     const gcp = hasGcpAccess(userAccess);
     const ocp = hasOcpAccess(userAccess);
     const settings = hasSettingsAccess(userAccess);
@@ -62,7 +64,7 @@ const PermissionsBase: React.FC<PermissionsProps> = ({
     switch (pathname) {
       case formatPath(routes.explorer.path):
       case formatPath(routes.overview.path):
-        return aws || azure || gcp || ocp;
+        return aws || azure || events || gcp || ocp;
       case formatPath(routes.awsBreakdown.path):
       case formatPath(routes.awsDetails.path):
         return aws;
@@ -72,6 +74,9 @@ const PermissionsBase: React.FC<PermissionsProps> = ({
       case formatPath(routes.costModelBreakdown.basePath):
       case formatPath(routes.costModelCreate.path):
         return costModel;
+      case formatPath(routes.eventsBreakdown.path):
+      case formatPath(routes.eventsDetails.path):
+        return events;
       case formatPath(routes.gcpBreakdown.path):
       case formatPath(routes.gcpDetails.path):
         return gcp;

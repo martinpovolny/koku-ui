@@ -19,6 +19,7 @@ export const enum UserAccessType {
   aws = 'aws',
   azure = 'azure',
   costModel = 'cost_model',
+  events = 'events',
   explorer = 'explorer',
   gcp = 'gcp',
   ocp = 'ocp',

@@ -2,6 +2,7 @@ import { runReport as runAwsOcpReport } from './awsOcpReports';
 import { runReport as runAwsReport } from './awsReports';
 import { runReport as runAzureOcpReport } from './azureOcpReports';
 import { runReport as runAzureReport } from './azureReports';
+import { runReport as runEventsReport } from './eventsReports';
 import { runReport as runGcpOcpReport } from './gcpOcpReports';
 import { runReport as runGcpReport } from './gcpReports';
 import { runReport as runOcpCloudReport } from './ocpCloudReports';
@@ -23,6 +24,9 @@ export function runReport(reportPathsType: ReportPathsType, reportType: ReportTy
       break;
     case ReportPathsType.azureOcp:
       result = runAzureOcpReport(reportType, query);
+      break;
+    case ReportPathsType.events:
+      result = runEventsReport(reportType, query);
       break;
     case ReportPathsType.gcp:
       result = runGcpReport(reportType, query);

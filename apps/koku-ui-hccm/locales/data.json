@@ -278,6 +278,22 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Back to "
+              },
+              {
+                "type": 1,
+                "value": "value"
+              },
+              {
+                "type": 0,
+                "value": " catalog item details"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -307,6 +323,38 @@
               {
                 "type": 0,
                 "value": " Google Cloud project details"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Back to "
+              },
+              {
+                "type": 1,
+                "value": "value"
+              },
+              {
+                "type": 0,
+                "value": " instance type details"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Back to "
+              },
+              {
+                "type": 1,
+                "value": "value"
+              },
+              {
+                "type": 0,
+                "value": " meter details"
               }
             ]
           },
@@ -486,6 +534,38 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Back to "
+              },
+              {
+                "type": 1,
+                "value": "value"
+              },
+              {
+                "type": 0,
+                "value": " tenant details"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Back to "
+              },
+              {
+                "type": 1,
+                "value": "value"
+              },
+              {
+                "type": 0,
+                "value": " user details"
+              }
+            ]
+          },
           "other": {
             "value": []
           }
@@ -532,6 +612,14 @@
               {
                 "type": 0,
                 "value": "Microsoft Azure"
+              }
+            ]
+          },
+          "events": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Events"
               }
             ]
           },
@@ -590,6 +678,14 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Cost breakdown by catalog items"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -603,6 +699,22 @@
               {
                 "type": 0,
                 "value": "Cost breakdown by Google Cloud projects"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Cost breakdown by instance types"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Cost breakdown by meters"
               }
             ]
           },
@@ -707,6 +819,22 @@
               {
                 "type": 0,
                 "value": "Cost breakdown by tags"
+              }
+            ]
+          },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Cost breakdown by tenants"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Cost breakdown by users"
               }
             ]
           },
@@ -1932,6 +2060,14 @@
               {
                 "type": 0,
                 "value": "Select from the following Microsoft Azure integrations:"
+              }
+            ]
+          },
+          "events": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Select from the following Events integrations:"
               }
             ]
           },
@@ -8114,6 +8250,14 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Catalog item names"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -8255,6 +8399,14 @@
               {
                 "type": 0,
                 "value": "Memory"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Meter names"
               }
             ]
           },
@@ -8466,11 +8618,27 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Tenant names"
+              }
+            ]
+          },
           "usage": {
             "value": [
               {
                 "type": 0,
                 "value": "Usage"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "User names"
               }
             ]
           },
@@ -8525,6 +8693,18 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 1,
+                "value": "name"
+              },
+              {
+                "type": 0,
+                "value": " catalog items"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -8546,6 +8726,30 @@
               {
                 "type": 0,
                 "value": " Google Cloud projects"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 1,
+                "value": "name"
+              },
+              {
+                "type": 0,
+                "value": " instance types"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 1,
+                "value": "name"
+              },
+              {
+                "type": 0,
+                "value": " meters"
               }
             ]
           },
@@ -8693,6 +8897,30 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 1,
+                "value": "name"
+              },
+              {
+                "type": 0,
+                "value": " tenants"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 1,
+                "value": "name"
+              },
+              {
+                "type": 0,
+                "value": " users"
+              }
+            ]
+          },
           "other": {
             "value": []
           }
@@ -8822,6 +9050,14 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "View all catalog items"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -8835,6 +9071,22 @@
               {
                 "type": 0,
                 "value": "View all Google Cloud projects"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 0,
+                "value": "View all instance types"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "View all meters"
               }
             ]
           },
@@ -8931,6 +9183,22 @@
               {
                 "type": 0,
                 "value": "View all tags"
+              }
+            ]
+          },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "View all tenants"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "View all users"
               }
             ]
           },
@@ -9503,6 +9771,70 @@
         "value": "Oops!"
       }
     ],
+    "events": [
+      {
+        "type": 0,
+        "value": "Events"
+      }
+    ],
+    "eventsCostTitle": [
+      {
+        "type": 0,
+        "value": "Events cost"
+      }
+    ],
+    "eventsCostTrendTitle": [
+      {
+        "type": 0,
+        "value": "Events cumulative cost comparison ("
+      },
+      {
+        "type": 1,
+        "value": "units"
+      },
+      {
+        "type": 0,
+        "value": ")"
+      }
+    ],
+    "eventsDailyCostTrendTitle": [
+      {
+        "type": 0,
+        "value": "Events daily cost comparison ("
+      },
+      {
+        "type": 1,
+        "value": "units"
+      },
+      {
+        "type": 0,
+        "value": ")"
+      }
+    ],
+    "eventsDetailsTitle": [
+      {
+        "type": 0,
+        "value": "Events details"
+      }
+    ],
+    "eventsInfrastructureTitle": [
+      {
+        "type": 0,
+        "value": "Infrastructure cost"
+      }
+    ],
+    "eventsSupplementaryTitle": [
+      {
+        "type": 0,
+        "value": "Supplementary cost"
+      }
+    ],
+    "eventsUsageTitle": [
+      {
+        "type": 0,
+        "value": "Metered usage"
+      }
+    ],
     "exactLabel": [
       {
         "type": 0,
@@ -9758,6 +10090,14 @@
               {
                 "type": 0,
                 "value": "Microsoft Azure filtered by OpenShift - Top 5 Costliest"
+              }
+            ]
+          },
+          "events": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Events - Top 5 Costliest"
               }
             ]
           },
@@ -10053,6 +10393,67 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 5,
+                "value": "resolution",
+                "options": {
+                  "daily": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_catalog-items_daily_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "monthly": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_catalog-items_monthly_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -10226,6 +10627,128 @@
                       {
                         "type": 0,
                         "value": "_instances_monthly_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 5,
+                "value": "resolution",
+                "options": {
+                  "daily": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_instance-types_daily_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "monthly": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_instance-types_monthly_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 5,
+                "value": "resolution",
+                "options": {
+                  "daily": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_meters_daily_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "monthly": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_meters_monthly_"
                       },
                       {
                         "type": 1,
@@ -10980,6 +11503,128 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 5,
+                "value": "resolution",
+                "options": {
+                  "daily": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_tenants_daily_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "monthly": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_tenants_monthly_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 5,
+                "value": "resolution",
+                "options": {
+                  "daily": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_users_daily_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "monthly": {
+                    "value": [
+                      {
+                        "type": 1,
+                        "value": "provider"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_users_monthly_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "startDate"
+                      },
+                      {
+                        "type": 0,
+                        "value": "_"
+                      },
+                      {
+                        "type": 1,
+                        "value": "endDate"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
           "other": {
             "value": []
           }
@@ -11046,6 +11691,14 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Aggregates of the following catalog items will be exported to a .csv file."
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -11067,6 +11720,22 @@
               {
                 "type": 0,
                 "value": "Aggregates of the following instances will be exported to a .csv file."
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Aggregates of the following instance types will be exported to a .csv file."
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Aggregates of the following meters will be exported to a .csv file."
               }
             ]
           },
@@ -11155,6 +11824,22 @@
               {
                 "type": 0,
                 "value": "Aggregates of the following tags will be exported to a .csv file."
+              }
+            ]
+          },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Aggregates of the following tenants will be exported to a .csv file."
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Aggregates of the following users will be exported to a .csv file."
               }
             ]
           },
@@ -11313,6 +11998,27 @@
                       {
                         "type": 0,
                         "value": "All cloud filtered by OpenShift grouped by Cost category"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 5,
+                "value": "provider",
+                "options": {
+                  "events": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Events grouped by Catalog item"
                       }
                     ]
                   },
@@ -11554,6 +12260,48 @@
               }
             ]
           },
+          "instance_type": {
+            "value": [
+              {
+                "type": 5,
+                "value": "provider",
+                "options": {
+                  "events": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Events grouped by Instance type"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 5,
+                "value": "provider",
+                "options": {
+                  "events": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Events grouped by Meter"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
           "node": {
             "value": [
               {
@@ -11743,6 +12491,14 @@
                       {
                         "type": 0,
                         "value": "Microsoft Azure filtered by OpenShift grouped by Project"
+                      }
+                    ]
+                  },
+                  "events": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Events grouped by Project"
                       }
                     ]
                   },
@@ -11977,6 +12733,14 @@
                       }
                     ]
                   },
+                  "events": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Events grouped by Service"
+                      }
+                    ]
+                  },
                   "gcp": {
                     "value": [
                       {
@@ -12208,6 +12972,14 @@
                       }
                     ]
                   },
+                  "events": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Events grouped by Tag"
+                      }
+                    ]
+                  },
                   "gcp": {
                     "value": [
                       {
@@ -12237,6 +13009,48 @@
                       {
                         "type": 0,
                         "value": "All cloud filtered by OpenShift grouped by Tag"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
+          "tenant": {
+            "value": [
+              {
+                "type": 5,
+                "value": "provider",
+                "options": {
+                  "events": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Events grouped by Tenant"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": []
+                  }
+                }
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 5,
+                "value": "provider",
+                "options": {
+                  "events": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Events grouped by User"
                       }
                     ]
                   },
@@ -12329,6 +13143,22 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Selected catalog items ("
+              },
+              {
+                "type": 1,
+                "value": "count"
+              },
+              {
+                "type": 0,
+                "value": ")"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -12382,6 +13212,38 @@
               {
                 "type": 0,
                 "value": "Selected instances ("
+              },
+              {
+                "type": 1,
+                "value": "count"
+              },
+              {
+                "type": 0,
+                "value": ")"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Selected instance types ("
+              },
+              {
+                "type": 1,
+                "value": "count"
+              },
+              {
+                "type": 0,
+                "value": ")"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Selected meters ("
               },
               {
                 "type": 1,
@@ -12569,6 +13431,38 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Selected tenants ("
+              },
+              {
+                "type": 1,
+                "value": "count"
+              },
+              {
+                "type": 0,
+                "value": ")"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Selected users ("
+              },
+              {
+                "type": 1,
+                "value": "count"
+              },
+              {
+                "type": 0,
+                "value": ")"
+              }
+            ]
+          },
           "vm_name": {
             "value": [
               {
@@ -12696,6 +13590,14 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Input for catalog item name"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -12733,6 +13635,22 @@
               {
                 "type": 0,
                 "value": "Input for GPU vendor"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Input for instance type"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Input for meter name"
               }
             ]
           },
@@ -12872,6 +13790,22 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Input for tenant name"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Input for user name"
+              }
+            ]
+          },
           "other": {
             "value": []
           }
@@ -12908,6 +13842,14 @@
               {
                 "type": 0,
                 "value": "Filter by cost category"
+              }
+            ]
+          },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Filter by catalog item"
               }
             ]
           },
@@ -12980,6 +13922,22 @@
               {
                 "type": 0,
                 "value": "Filter by instance"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Filter by instance type"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Filter by meter"
               }
             ]
           },
@@ -13143,6 +14101,22 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Filter by tenant"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Filter by user"
+              }
+            ]
+          },
           "vm_name": {
             "value": [
               {
@@ -13209,6 +14183,14 @@
               {
                 "type": 0,
                 "value": "Cost category"
+              }
+            ]
+          },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Catalog item"
               }
             ]
           },
@@ -13300,11 +14282,27 @@
               }
             ]
           },
+          "instance_type": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Instance type"
+              }
+            ]
+          },
           "measurement": {
             "value": [
               {
                 "type": 0,
                 "value": "Measurement"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Meter"
               }
             ]
           },
@@ -13473,6 +14471,22 @@
               {
                 "type": 0,
                 "value": "Parent tag Key"
+              }
+            ]
+          },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Tenant"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "User"
               }
             ]
           },
@@ -13770,6 +14784,34 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All catalog item"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All catalog items"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -13817,6 +14859,62 @@
                       {
                         "type": 0,
                         "value": "All Google Cloud projects"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All instance type"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All instance types"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All meter"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All meters"
                       }
                     ]
                   }
@@ -14134,6 +15232,62 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All tenant"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All tenants"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All user"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "All users"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
           "other": {
             "value": []
           }
@@ -14207,6 +15361,34 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top catalog item"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top catalog items"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -14254,6 +15436,62 @@
                       {
                         "type": 0,
                         "value": "Top Google Cloud projects"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top instance type"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top instance types"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top meter"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top meters"
                       }
                     ]
                   }
@@ -14571,6 +15809,62 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top tenant"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top tenants"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top user"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Top users"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
           "other": {
             "value": []
           }
@@ -14598,6 +15892,14 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Catalog item names"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -14611,6 +15913,22 @@
               {
                 "type": 0,
                 "value": "Google Cloud project names"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Instance type names"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Meter names"
               }
             ]
           },
@@ -14702,6 +16020,22 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Tenant names"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 0,
+                "value": "User names"
+              }
+            ]
+          },
           "other": {
             "value": []
           }
@@ -14769,6 +16103,34 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "catalog item"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "catalog items"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -14816,6 +16178,62 @@
                       {
                         "type": 0,
                         "value": "Google Cloud projects"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "instance type"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "instance types"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "meter"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "meters"
                       }
                     ]
                   }
@@ -15133,6 +16551,62 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "tenant"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "tenants"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "user"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "users"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
           "other": {
             "value": []
           }
@@ -15200,6 +16674,34 @@
               }
             ]
           },
+          "catalog_item": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Catalog item"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Catalog items"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
           "cluster": {
             "value": [
               {
@@ -15247,6 +16749,62 @@
                       {
                         "type": 0,
                         "value": "Google Cloud projects"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "instance_type": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Instance type"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Instance types"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "meter": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Meter"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Meters"
                       }
                     ]
                   }
@@ -15564,6 +17122,62 @@
               }
             ]
           },
+          "tenant": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Tenant"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Tenants"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
+          "user": {
+            "value": [
+              {
+                "type": 6,
+                "value": "count",
+                "options": {
+                  "one": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "User"
+                      }
+                    ]
+                  },
+                  "other": {
+                    "value": [
+                      {
+                        "type": 0,
+                        "value": "Users"
+                      }
+                    ]
+                  }
+                },
+                "offset": 0,
+                "pluralType": "cardinal"
+              }
+            ]
+          },
           "other": {
             "value": []
           }
@@ -15661,6 +17275,14 @@
               }
             ]
           },
+          "usage": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Metered usage comparison"
+              }
+            ]
+          },
           "virtual_machine": {
             "value": [
               {
@@ -15693,6 +17315,14 @@
               {
                 "type": 0,
                 "value": "gb-mo"
+              }
+            ]
+          },
+          "usage": {
+            "value": [
+              {
+                "type": 0,
+                "value": "units"
               }
             ]
           },
@@ -16651,6 +18281,12 @@
         "value": "cost models in cost management"
       }
     ],
+    "notAuthorizedStateEvents": [
+      {
+        "type": 0,
+        "value": "Events in cost management"
+      }
+    ],
     "notAuthorizedStateGcp": [
       {
         "type": 0,
@@ -16947,6 +18583,12 @@
         "value": "Cost management | OpenShift"
       }
     ],
+    "pageTitleEvents": [
+      {
+        "type": 0,
+        "value": "Events - Cost management | OpenShift"
+      }
+    ],
     "pageTitleExplorer": [
       {
         "type": 0,
@@ -17125,6 +18767,14 @@
               {
                 "type": 0,
                 "value": "Microsoft Azure filtered by OpenShift"
+              }
+            ]
+          },
+          "events": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Events"
               }
             ]
           },
@@ -18438,6 +20088,14 @@
               }
             ]
           },
+          "events": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Events source:"
+              }
+            ]
+          },
           "gcp": {
             "value": [
               {
@@ -18484,6 +20142,14 @@
               {
                 "type": 0,
                 "value": "Microsoft Azure"
+              }
+            ]
+          },
+          "events": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Events"
               }
             ]
           },

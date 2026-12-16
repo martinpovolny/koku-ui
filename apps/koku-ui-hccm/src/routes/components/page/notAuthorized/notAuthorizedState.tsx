@@ -31,6 +31,10 @@ class NotAuthorizedStateBase extends React.Component<NotAuthorizedStateProps, an
       case formatPath(routes.costModelCreate.path):
         msg = messages.notAuthorizedStateCostModels;
         break;
+      case formatPath(routes.eventsBreakdown.path):
+      case formatPath(routes.eventsDetails.path):
+        msg = messages.notAuthorizedStateEvents;
+        break;
       case formatPath(routes.gcpBreakdown.path):
       case formatPath(routes.gcpDetails.path):
         msg = messages.notAuthorizedStateGcp;

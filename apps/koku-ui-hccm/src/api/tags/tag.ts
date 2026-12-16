@@ -29,6 +29,7 @@ export const enum TagPathsType {
   awsOcp = 'aws_ocp',
   azure = 'azure',
   azureOcp = 'azure_ocp',
+  events = 'events',
   gcp = 'gcp',
   gcpOcp = 'gcp_ocp',
   ocp = 'ocp',

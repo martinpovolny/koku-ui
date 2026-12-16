@@ -10,11 +10,20 @@ export function getIdKeyForGroupBy(groupBy: Query['group_by'] = {}): ComputedExp
   if (groupBy.account) {
     return 'account';
   }
+  if (groupBy.catalog_item) {
+    return 'catalog_item';
+  }
   if (groupBy.cluster) {
     return 'cluster';
   }
   if (groupBy.gcp_project) {
     return 'gcp_project';
+  }
+  if (groupBy.instance_type) {
+    return 'instance_type';
+  }
+  if (groupBy.meter) {
+    return 'meter';
   }
   if (groupBy.node) {
     return 'node';
@@ -45,6 +54,12 @@ export function getIdKeyForGroupBy(groupBy: Query['group_by'] = {}): ComputedExp
   }
   if (groupBy.subscription_guid) {
     return 'subscription_guid';
+  }
+  if (groupBy.tenant) {
+    return 'tenant';
+  }
+  if (groupBy.user) {
+    return 'user';
   }
   return 'date';
 }

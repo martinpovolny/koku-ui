@@ -15,6 +15,9 @@ const infrastructureAzureOptions = [{ label: messages.perspectiveValues, value: 
 // Infrastructure Azure filtered by OpenShift options
 const infrastructureAzureOcpOptions = [{ label: messages.perspectiveValues, value: 'azure_ocp' }];
 
+// Infrastructure Events options
+const infrastructureEventsOptions = [{ label: messages.perspectiveValues, value: 'events' }];
+
 // Infrastructure GCP options
 const infrastructureGcpOptions = [{ label: messages.perspectiveValues, value: 'gcp' }];
 
@@ -33,6 +36,7 @@ interface PerspectiveProps {
   hasAwsOcp?: boolean;
   hasAzure?: boolean;
   hasAzureOcp?: boolean;
+  hasEvents?: boolean;
   hasGcp?: boolean;
   hasGcpOcp?: boolean;
   hasOcp?: boolean;
@@ -42,9 +46,12 @@ interface PerspectiveProps {
   onSelect?: (value: string) => void;
 }
 
-const getInfrastructureOptions = ({ hasAws, hasAwsOcp, hasAzure, hasAzureOcp, hasGcp, hasGcpOcp }) => {
+const getInfrastructureOptions = ({ hasAws, hasAwsOcp, hasAzure, hasAzureOcp, hasEvents, hasGcp, hasGcpOcp }) => {
   const options = [];
 
+  if (hasEvents) {
+    options.push(...infrastructureEventsOptions);
+  }
   if (hasAws) {
     options.push(...infrastructureAwsOptions);
   }
@@ -72,6 +79,7 @@ const Perspective: React.FC<PerspectiveProps> = ({
   hasAwsOcp,
   hasAzure,
   hasAzureOcp,
+  hasEvents,
   hasGcp,
   hasGcpOcp,
   hasOcp,
@@ -94,6 +102,7 @@ const Perspective: React.FC<PerspectiveProps> = ({
           hasAwsOcp: hasAwsOcp && !isOnPremEnabled,
           hasAzure: hasAzure && !isOnPremEnabled,
           hasAzureOcp: hasAzureOcp && !isOnPremEnabled,
+          hasEvents,
           hasGcp: hasGcp && !isOnPremEnabled,
           hasGcpOcp: hasGcpOcp && !isOnPremEnabled,
         })
@@ -114,6 +123,7 @@ const Perspective: React.FC<PerspectiveProps> = ({
         hasAwsOcp: hasAwsOcp && !isOnPremEnabled,
         hasAzure: hasAzure && !isOnPremEnabled,
         hasAzureOcp: hasAzureOcp && !isOnPremEnabled,
+        hasEvents,
         hasGcp: hasGcp && !isOnPremEnabled,
         hasGcpOcp: hasGcpOcp && !isOnPremEnabled,
       })

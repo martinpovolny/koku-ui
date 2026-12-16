@@ -41,6 +41,7 @@ import { AwsDashboard } from 'routes/overview/awsDashboard';
 import { AwsOcpDashboard } from 'routes/overview/awsOcpDashboard';
 import { AzureDashboard } from 'routes/overview/azureDashboard';
 import { AzureOcpDashboard } from 'routes/overview/azureOcpDashboard';
+import { EventsDashboard } from 'routes/overview/eventsDashboard';
 import { GcpDashboard } from 'routes/overview/gcpDashboard';
 import { GcpOcpDashboard } from 'routes/overview/gcpOcpDashboard';
 import { OcpCloudDashboard } from 'routes/overview/ocpCloudDashboard';
@@ -68,6 +69,7 @@ import {
   hasGcpAccess,
   isAwsAvailable,
   isAzureAvailable,
+  isEventsAvailable,
   isGcpAvailable,
   isOcpAvailable,
 } from 'utils/userAccess';
@@ -79,6 +81,7 @@ const enum InfrastructurePerspective {
   awsOcp = 'aws_ocp', // Aws filtered by Ocp
   azure = 'azure',
   azureOcp = 'azure_ocp', // Azure filtered by Ocp
+  events = 'events',
   gcp = 'gcp',
   gcpOcp = 'gcp_ocp', // GCP filtered by Ocp
   ocpCloud = 'ocp_cloud', // All filtered by Ocp
@@ -113,6 +116,7 @@ interface OverviewStateProps {
   azureProviders?: Providers;
   costType?: string;
   currency?: string;
+  eventsProviders?: Providers;
   gcpProviders?: Providers;
   ocpProviders?: Providers;
   providers?: Providers;
@@ -174,7 +178,11 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
     const availableTabs = [];
 
     const infrastructureTabs =
-      this.isAwsAvailable() || this.isAzureAvailable() || this.isGcpAvailable() || this.isOcpCloudAvailable()
+      this.isAwsAvailable() ||
+      this.isAzureAvailable() ||
+      this.isEventsAvailable() ||
+      this.isGcpAvailable() ||
+      this.isOcpCloudAvailable()
         ? [
             {
               contentRef: React.createRef(),
@@ -230,11 +238,12 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
 
     const hasAws = this.isAwsAvailable();
     const hasAzure = this.isAzureAvailable();
+    const hasEvents = this.isEventsAvailable();
     const hasGcp = this.isGcpAvailable();
     const hasOcp = this.isOcpAvailable();
     const hasOcpCloud = this.isOcpCloudAvailable();
 
-    const hasInfrastructure = hasAws || hasAzure || hasGcp || hasOcpCloud;
+    const hasInfrastructure = hasAws || hasAzure || hasEvents || hasGcp || hasOcpCloud;
     const showInfrastructureOnly = hasInfrastructure && !hasOcp;
     const showOcpOnly = hasOcp && !hasInfrastructure;
 
@@ -256,6 +265,9 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
     const { perspective } = this.props;
 
     // Upon page refresh, perspective param takes precedence
+    if (perspective === InfrastructurePerspective.events && this.isEventsAvailable()) {
+      return perspective;
+    }
     if (!isOnPremEnabled) {
       switch (perspective) {
         case InfrastructurePerspective.aws:
@@ -271,6 +283,9 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
 
     if (this.isOcpCloudAvailable()) {
       return InfrastructurePerspective.ocpCloud;
+    }
+    if (this.isEventsAvailable()) {
+      return InfrastructurePerspective.events;
     }
     if (this.isAwsAvailable()) {
       return InfrastructurePerspective.aws;
@@ -303,11 +318,12 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
 
     const hasAws = this.isAwsAvailable();
     const hasAzure = this.isAzureAvailable();
+    const hasEvents = this.isEventsAvailable();
     const hasGcp = this.isGcpAvailable();
     const hasOcp = this.isOcpAvailable();
 
     // Note: No need to test "OCP on cloud" here, since that requires at least one of the providers below
-    if (!(hasAws || hasAzure || hasGcp || hasOcp)) {
+    if (!(hasAws || hasAzure || hasEvents || hasGcp || hasOcp)) {
       return null;
     }
 
@@ -329,6 +345,7 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
         hasAwsOcp={this.isAwsOcpAvailable()}
         hasAzure={hasAzure}
         hasAzureOcp={this.isAzureOcpAvailable()}
+        hasEvents={hasEvents}
         hasGcp={hasGcp}
         hasGcpOcp={this.isGcpOcpAvailable()}
         hasOcp={hasOcp}
@@ -373,7 +390,8 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
   };
 
   private getTabItem = (tab: OverviewTab, index: number) => {
-    const { awsProviders, azureProviders, costType, currency, gcpProviders, ocpProviders } = this.props;
+    const { awsProviders, azureProviders, costType, currency, eventsProviders, gcpProviders, ocpProviders } =
+      this.props;
     const { activeTabKey, currentInfrastructurePerspective, currentOcpPerspective } = this.state;
 
     const emptyTab = <></>; // Lazily load tabs
@@ -406,6 +424,9 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
           hasCloudCurrentMonthData(azureProviders, ocpProviders) ||
           hasCloudPreviousMonthData(azureProviders, ocpProviders);
         return hasData ? <AzureOcpDashboard currency={currency} /> : noData;
+      } else if (currentInfrastructurePerspective === InfrastructurePerspective.events) {
+        const hasData = hasCurrentMonthData(eventsProviders) || hasPreviousMonthData(eventsProviders);
+        return hasData ? <EventsDashboard currency={currency} /> : noData;
       } else if (currentInfrastructurePerspective === InfrastructurePerspective.gcp) {
         const hasData = hasCurrentMonthData(gcpProviders) || hasPreviousMonthData(gcpProviders);
         return hasData ? <GcpDashboard currency={currency} /> : noData;
@@ -527,6 +548,11 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
     return !isOnPremEnabled && hasAzureAccess(userAccess) && hasCloudProvider(azureProviders, ocpProviders);
   };
 
+  private isEventsAvailable = () => {
+    const { eventsProviders, userAccess } = this.props;
+    return isEventsAvailable(userAccess, eventsProviders);
+  };
+
   private isGcpAvailable = () => {
     const { gcpProviders, userAccess } = this.props;
     return !isOnPremEnabled && isGcpAvailable(userAccess, gcpProviders);
@@ -559,6 +585,7 @@ class OverviewBase extends React.Component<OverviewProps, OverviewState> {
       providersFetchStatus === FetchStatus.complete &&
       !this.isAwsAvailable() &&
       !this.isAzureAvailable() &&
+      !this.isEventsAvailable() &&
       !this.isGcpAvailable() &&
       !this.isOcpAvailable();
 
@@ -675,6 +702,7 @@ const mapStateToProps = createMapStateToProps<OverviewOwnProps, OverviewStatePro
     azureProviders: filterProviders(providers, ProviderType.azure),
     costType,
     currency,
+    eventsProviders: filterProviders(providers, ProviderType.events),
     gcpProviders: filterProviders(providers, ProviderType.gcp),
     ocpProviders: filterProviders(providers, ProviderType.ocp),
     providers,
