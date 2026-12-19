@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { useIntl } from 'react-intl';
-import { useDispatch, useSelector } from 'react-redux';
+import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import type { AnyAction } from 'redux';
 import type { ThunkDispatch } from 'redux-thunk';
 import type { DashboardWidgetOwnProps, DashboardWidgetStateProps } from 'routes/overview/components';
@@ -157,7 +157,7 @@ const useMapToProps = ({ widgetId }: EventsDashboardWidgetMapProps): EventsDashb
           ),
         }),
     };
-  });
+  }, shallowEqual);
 };
 
 export { EventsDashboardWidget };

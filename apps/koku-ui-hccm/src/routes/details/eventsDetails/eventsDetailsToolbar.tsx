@@ -5,7 +5,7 @@ import { ResourcePathsType } from 'api/resources/resource';
 import type { Tag } from 'api/tags/tag';
 import { TagPathsType, TagType } from 'api/tags/tag';
 import messages from 'locales/messages';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useIntl } from 'react-intl';
 import { useDispatch, useSelector } from 'react-redux';
 import type { AnyAction } from 'redux';
@@ -72,10 +72,8 @@ const EventsDetailsToolbar: React.FC<EventsDetailsToolbarProps> = ({
   const intl = useIntl();
   const dispatch: ThunkDispatch<RootState, any, AnyAction> = useDispatch();
   const { tagQueryString, tagReport } = useMapToProps({ timeScopeValue });
-  const [categoryOptions, setCategoryOptions] = useState<ToolbarLabelGroup[]>([]);
 
-  // Getters
-  const getCategoryOptions = (): ToolbarLabelGroup[] => {
+  const categoryOptions = useMemo<ToolbarLabelGroup[]>(() => {
     const options = [
       { key: 'service', name: intl.formatMessage(messages.filterByValues, { value: 'service' }) },
       { key: 'tenant', name: intl.formatMessage(messages.filterByValues, { value: 'tenant' }) },
@@ -90,13 +88,9 @@ const EventsDetailsToolbar: React.FC<EventsDetailsToolbarProps> = ({
       options.push({ key: tagKey, name: intl.formatMessage(messages.filterByValues, { value: tagKey }) });
     }
     return options;
-  };
-
-  // Effects
-  useEffect(() => {
-    setCategoryOptions(getCategoryOptions());
   }, [intl, tagReport]);
 
+  // Effects
   useEffect(() => {
     dispatch(tagActions.fetchTag(tagPathsType, tagType, tagQueryString));
   }, [dispatch, tagQueryString]);
