@@ -33,6 +33,7 @@ import {
   hasSourcesWritePermission,
 } from 'utils/userAccess';
 
+import { Catalogs } from './catalogs';
 import { CostCategory } from './costCategory';
 import { CostModel } from './costModels';
 import { Display } from './display';
@@ -41,6 +42,7 @@ import { PriceList } from './priceLists';
 import { styles } from './settings.styles';
 
 export enum SettingsTab {
+  catalogs = 'catalogs',
   costModels = 'cost_models',
   calculations = 'calculations',
   costCategory = 'cost_category',
@@ -54,6 +56,8 @@ export enum SettingsTab {
 
 export const getIdKeyForTab = (tab: SettingsTab) => {
   switch (tab) {
+    case SettingsTab.catalogs:
+      return 'catalogs';
     case SettingsTab.costModels:
       return 'cost_models';
     case SettingsTab.calculations:
@@ -118,6 +122,10 @@ const Settings: React.FC<SettingsProps> = () => {
       {
         contentRef: React.createRef(),
         tab: SettingsTab.priceList,
+      },
+      {
+        contentRef: React.createRef(),
+        tab: SettingsTab.catalogs,
       },
       ...(isExchangeRateToggleEnabled
         ? [
@@ -227,6 +235,8 @@ const Settings: React.FC<SettingsProps> = () => {
       return hasSettingsAccess(userAccess) ? <PlatformProjects canWrite={canWriteSettings} /> : notAuthorized;
     } else if (currentTab === SettingsTab.priceList) {
       return hasCostModelAccess(userAccess) ? <PriceList canWrite={canWriteCostModels} /> : notAuthorized;
+    } else if (currentTab === SettingsTab.catalogs) {
+      return hasCostModelAccess(userAccess) ? <Catalogs canWrite={canWriteCostModels} /> : notAuthorized;
     } else if (currentTab === SettingsTab.tags) {
       return hasSettingsAccess(userAccess) ? <TagLabels canWrite={canWriteSettings} /> : notAuthorized;
     } else if (currentTab === SettingsTab.sources) {
@@ -274,6 +284,8 @@ const Settings: React.FC<SettingsProps> = () => {
       return intl.formatMessage(messages.platformProjectsTitle);
     } else if (tab === SettingsTab.priceList) {
       return intl.formatMessage(messages.priceList, { count: 2 });
+    } else if (tab === SettingsTab.catalogs) {
+      return intl.formatMessage(messages.catalogsTitle);
     } else if (tab === SettingsTab.tags) {
       return intl.formatMessage(messages.tagLabelsTitle);
     } else if (tab === SettingsTab.sources) {

@@ -27,6 +27,7 @@ import { userAccessQuery, userAccessSelectors } from 'store/userAccess';
 import { formatPath } from 'utils/paths';
 import { hasCostModelWritePermission } from 'utils/userAccess';
 
+import { CatalogRates } from './catalogRates';
 import { CostModels } from './costModels';
 import { styles } from './priceListBreakdown.styles';
 import { PriceListBreakdownHeader } from './priceListBreakdownHeader';
@@ -63,18 +64,18 @@ const baseQuery: Query = {
 };
 
 const enum PriceListBreakdownTab {
+  catalogRates = 'catalogRates',
   costModels = 'costModels',
   rates = 'rates',
 }
 
-const getIdKeyForTab = (tab: PriceListBreakdownTab) => {
-  switch (tab) {
-    case PriceListBreakdownTab.costModels:
-      return 'costModels';
-    case PriceListBreakdownTab.rates:
-      return 'rates';
-  }
+const TAB_TITLE_MESSAGES: Record<PriceListBreakdownTab, any> = {
+  [PriceListBreakdownTab.catalogRates]: messages.catalogSkuRatesTitle,
+  [PriceListBreakdownTab.costModels]: messages.assignedCostModels,
+  [PriceListBreakdownTab.rates]: messages.rates,
 };
+
+const getIdKeyForTab = (tab: PriceListBreakdownTab) => tab;
 
 const PriceListBreakdown: React.FC<PriceListBreakdownProps> = () => {
   const intl = useIntl();
@@ -113,6 +114,10 @@ const PriceListBreakdown: React.FC<PriceListBreakdownProps> = () => {
       {
         contentRef: React.createRef(),
         tab: PriceListBreakdownTab.rates,
+      },
+      {
+        contentRef: React.createRef(),
+        tab: PriceListBreakdownTab.catalogRates,
       },
       {
         contentRef: React.createRef(),
@@ -159,6 +164,8 @@ const PriceListBreakdown: React.FC<PriceListBreakdownProps> = () => {
     const currentTab = getIdKeyForTab(tab);
     if (currentTab === PriceListBreakdownTab.costModels) {
       return <CostModels />;
+    } else if (currentTab === PriceListBreakdownTab.catalogRates) {
+      return <CatalogRates canWrite={canWrite()} onEdit={handleOnEdit} priceList={priceList} />;
     } else if (currentTab === PriceListBreakdownTab.rates) {
       return isPriceListRatesToggleEnabled ? (
         <RateApi
@@ -185,11 +192,8 @@ const PriceListBreakdown: React.FC<PriceListBreakdownProps> = () => {
   };
 
   const getTabTitle = (tab: PriceListBreakdownTab) => {
-    if (tab === PriceListBreakdownTab.costModels) {
-      return intl.formatMessage(messages.assignedCostModels);
-    } else if (tab === PriceListBreakdownTab.rates) {
-      return intl.formatMessage(messages.rates);
-    }
+    const msg = TAB_TITLE_MESSAGES[tab];
+    return msg ? intl.formatMessage(msg) : undefined;
   };
 
   // Handlers

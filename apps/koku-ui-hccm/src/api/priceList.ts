@@ -9,9 +9,18 @@ export interface AssignedCostModel {
   priority?: number;
 }
 
+export interface PriceListCatalogItemRate {
+  catalog_item_uuid: string;
+  cost_type?: 'Infrastructure' | 'Supplementary';
+  measurement: 'hour' | 'month';
+  rate: string;
+  uuid?: string;
+}
+
 export interface PriceListData {
   assigned_cost_model_count?: number;
   assigned_cost_models?: AssignedCostModel[];
+  catalog_item_rates?: PriceListCatalogItemRate[];
   created_timestamp?: string;
   currency?: string;
   description?: string;

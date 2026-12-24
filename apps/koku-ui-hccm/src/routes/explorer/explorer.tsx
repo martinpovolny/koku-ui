@@ -63,6 +63,7 @@ import { withRouter } from 'utils/router';
 import { getCostDistribution, getCostType, getCurrency } from 'utils/sessionStorage';
 import { isAwsAvailable, isAzureAvailable, isEventsAvailable, isGcpAvailable, isOcpAvailable } from 'utils/userAccess';
 
+import { CatalogExplorer } from './catalogExplorer';
 import { styles } from './explorer.styles';
 import { ExplorerChart } from './explorerChart';
 import { ExplorerHeader } from './explorerHeader';
@@ -468,7 +469,7 @@ class Explorer extends React.Component<ExplorerProps, ExplorerState> {
     if (isOnPremEnabled && !accountSettings && accountSettingsFetchStatus !== FetchStatus.inProgress) {
       fetchAccountSettings(AccountSettingsType.dataRetention);
     }
-    if (perspective) {
+    if (perspective && perspective !== PerspectiveType.catalog) {
       fetchReport(getReportPathsType(perspective), getReportType(perspective), reportQueryString);
     }
   };
@@ -569,7 +570,9 @@ class Explorer extends React.Component<ExplorerProps, ExplorerState> {
           />
         </PageSection>
         <PageSection>
-          {!isDataAvailable ? (
+          {perspective === PerspectiveType.catalog ? (
+            <CatalogExplorer currency={currency} endDate={endDate} startDate={startDate} />
+          ) : !isDataAvailable ? (
             this.getEmptyProviderState()
           ) : (
             <Grid hasGutter>

@@ -41,6 +41,10 @@ jest.mock('routes/components/page/notAuthorized', () => ({
   NotAuthorized: () => <div data-testid="not-authorized" />,
 }));
 
+jest.mock('./catalogs', () => ({
+  Catalogs: () => <div data-testid="catalogs" />,
+}));
+
 jest.mock('./costCategory', () => ({
   CostCategory: () => <div data-testid="cost-category" />,
 }));
@@ -237,6 +241,7 @@ describe('Settings', () => {
   });
 
   test.each([
+    [SettingsTab.catalogs, 'catalogs'],
     [SettingsTab.costModels, 'cost_models'],
     [SettingsTab.calculations, 'calculations'],
     [SettingsTab.costCategory, 'cost_category'],

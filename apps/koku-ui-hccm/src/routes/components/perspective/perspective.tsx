@@ -18,6 +18,9 @@ const infrastructureAzureOcpOptions = [{ label: messages.perspectiveValues, valu
 // Infrastructure Events options
 const infrastructureEventsOptions = [{ label: messages.perspectiveValues, value: 'events' }];
 
+// Unified Catalog options (Cost Explorer)
+const catalogOptions = [{ label: messages.perspectiveValues, value: 'catalog' }];
+
 // Infrastructure GCP options
 const infrastructureGcpOptions = [{ label: messages.perspectiveValues, value: 'gcp' }];
 
@@ -36,6 +39,7 @@ interface PerspectiveProps {
   hasAwsOcp?: boolean;
   hasAzure?: boolean;
   hasAzureOcp?: boolean;
+  hasCatalog?: boolean;
   hasEvents?: boolean;
   hasGcp?: boolean;
   hasGcpOcp?: boolean;
@@ -79,6 +83,7 @@ const Perspective: React.FC<PerspectiveProps> = ({
   hasAwsOcp,
   hasAzure,
   hasAzureOcp,
+  hasCatalog,
   hasEvents,
   hasGcp,
   hasGcpOcp,
@@ -116,6 +121,9 @@ const Perspective: React.FC<PerspectiveProps> = ({
     }
     if (hasOcpCloud && !isOnPremEnabled) {
       options.push(...infrastructureOcpCloudOptions);
+    }
+    if (hasCatalog) {
+      options.push(...catalogOptions);
     }
     options.push(
       ...getInfrastructureOptions({

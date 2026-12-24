@@ -892,6 +892,602 @@
         "value": "Capacity"
       }
     ],
+    "catalogAffectedPriceListsWarning": [
+      {
+        "type": 0,
+        "value": "Deleting this entry will remove its SKU rate from "
+      },
+      {
+        "type": 6,
+        "value": "count",
+        "options": {
+          "one": {
+            "value": [
+              {
+                "type": 7
+              },
+              {
+                "type": 0,
+                "value": " price list"
+              }
+            ]
+          },
+          "other": {
+            "value": [
+              {
+                "type": 7
+              },
+              {
+                "type": 0,
+                "value": " price lists"
+              }
+            ]
+          }
+        },
+        "offset": 0,
+        "pluralType": "cardinal"
+      },
+      {
+        "type": 0,
+        "value": ":"
+      }
+    ],
+    "catalogBillingMode": [
+      {
+        "type": 0,
+        "value": "Billing mode"
+      }
+    ],
+    "catalogBillingModeHourly": [
+      {
+        "type": 0,
+        "value": "Hourly"
+      }
+    ],
+    "catalogBillingModeMixed": [
+      {
+        "type": 0,
+        "value": "Mixed"
+      }
+    ],
+    "catalogBillingModeMonthly": [
+      {
+        "type": 0,
+        "value": "Monthly presence"
+      }
+    ],
+    "catalogCostType": [
+      {
+        "type": 0,
+        "value": "Cost type"
+      }
+    ],
+    "catalogCreateTitle": [
+      {
+        "type": 0,
+        "value": "Create catalog"
+      }
+    ],
+    "catalogDeleteConfirm": [
+      {
+        "type": 0,
+        "value": "Are you sure you want to delete catalog \""
+      },
+      {
+        "type": 1,
+        "value": "name"
+      },
+      {
+        "type": 0,
+        "value": "\"?"
+      }
+    ],
+    "catalogDeleteError": [
+      {
+        "type": 0,
+        "value": "Unable to delete catalog."
+      }
+    ],
+    "catalogDeleteTitle": [
+      {
+        "type": 0,
+        "value": "Delete catalog"
+      }
+    ],
+    "catalogDisabled": [
+      {
+        "type": 0,
+        "value": "Disabled"
+      }
+    ],
+    "catalogEditTitle": [
+      {
+        "type": 0,
+        "value": "Edit catalog"
+      }
+    ],
+    "catalogEmptyDesc": [
+      {
+        "type": 0,
+        "value": "Create a manual catalog or enable OSAC synchronization to manage SKU items."
+      }
+    ],
+    "catalogEmptyTitle": [
+      {
+        "type": 0,
+        "value": "No catalogs found"
+      }
+    ],
+    "catalogEnabled": [
+      {
+        "type": 0,
+        "value": "Enabled"
+      }
+    ],
+    "catalogEnabledLabel": [
+      {
+        "type": 0,
+        "value": "Enable catalog for rating in price lists"
+      }
+    ],
+    "catalogExternalSku": [
+      {
+        "type": 0,
+        "value": "External SKU"
+      }
+    ],
+    "catalogItemColumn": [
+      {
+        "type": 0,
+        "value": "Catalog item"
+      }
+    ],
+    "catalogItemCreateTitle": [
+      {
+        "type": 0,
+        "value": "Add catalog item"
+      }
+    ],
+    "catalogItemDeleteConfirm": [
+      {
+        "type": 0,
+        "value": "Are you sure you want to delete catalog item \""
+      },
+      {
+        "type": 1,
+        "value": "name"
+      },
+      {
+        "type": 0,
+        "value": "\"?"
+      }
+    ],
+    "catalogItemDeleteTitle": [
+      {
+        "type": 0,
+        "value": "Delete catalog item"
+      }
+    ],
+    "catalogItemEditTitle": [
+      {
+        "type": 0,
+        "value": "Edit catalog item"
+      }
+    ],
+    "catalogItemFieldsRequired": [
+      {
+        "type": 0,
+        "value": "Name and external SKU are required."
+      }
+    ],
+    "catalogItemSaveError": [
+      {
+        "type": 0,
+        "value": "Unable to save catalog item."
+      }
+    ],
+    "catalogItemsCount": [
+      {
+        "type": 0,
+        "value": "Items"
+      }
+    ],
+    "catalogItemsEmptyDesc": [
+      {
+        "type": 0,
+        "value": "This catalog does not contain any active SKU items yet."
+      }
+    ],
+    "catalogItemsEmptyTitle": [
+      {
+        "type": 0,
+        "value": "No catalog items"
+      }
+    ],
+    "catalogItemsPanelTitle": [
+      {
+        "type": 0,
+        "value": "Catalog items: "
+      },
+      {
+        "type": 1,
+        "value": "name"
+      }
+    ],
+    "catalogItemsTitle": [
+      {
+        "type": 0,
+        "value": "Catalog items"
+      }
+    ],
+    "catalogLoadError": [
+      {
+        "type": 0,
+        "value": "Unable to load catalogs."
+      }
+    ],
+    "catalogMeasurementHour": [
+      {
+        "type": 0,
+        "value": "Per hour"
+      }
+    ],
+    "catalogMeasurementMonth": [
+      {
+        "type": 0,
+        "value": "Per month (presence)"
+      }
+    ],
+    "catalogName": [
+      {
+        "type": 0,
+        "value": "Name"
+      }
+    ],
+    "catalogNameRequired": [
+      {
+        "type": 0,
+        "value": "Catalog name is required."
+      }
+    ],
+    "catalogObjectType": [
+      {
+        "type": 0,
+        "value": "Object type"
+      }
+    ],
+    "catalogOsacReadOnlyNotice": [
+      {
+        "type": 0,
+        "value": "Synced from OSAC — catalog details and items are read-only in Cost Management. Toggle Enabled to control whether these SKUs appear in price lists."
+      }
+    ],
+    "catalogPublished": [
+      {
+        "type": 0,
+        "value": "Published"
+      }
+    ],
+    "catalogPublishedNo": [
+      {
+        "type": 0,
+        "value": "Unpublished"
+      }
+    ],
+    "catalogPublishedYes": [
+      {
+        "type": 0,
+        "value": "Published"
+      }
+    ],
+    "catalogReportAllCatalogs": [
+      {
+        "type": 0,
+        "value": "All catalogs"
+      }
+    ],
+    "catalogReportAllTypes": [
+      {
+        "type": 0,
+        "value": "All object types"
+      }
+    ],
+    "catalogReportEmptyDesc": [
+      {
+        "type": 0,
+        "value": "No catalog SKU costs were recorded for the selected date range and filters."
+      }
+    ],
+    "catalogReportEmptyTitle": [
+      {
+        "type": 0,
+        "value": "No catalog cost data"
+      }
+    ],
+    "catalogReportLoadError": [
+      {
+        "type": 0,
+        "value": "Unable to load catalog cost report."
+      }
+    ],
+    "catalogReportPeriodBreakdownAria": [
+      {
+        "type": 0,
+        "value": "Period cost breakdown for "
+      },
+      {
+        "type": 1,
+        "value": "name"
+      }
+    ],
+    "catalogReportPeriodColumn": [
+      {
+        "type": 0,
+        "value": "Period"
+      }
+    ],
+    "catalogReportResolution": [
+      {
+        "type": 0,
+        "value": "Resolution"
+      }
+    ],
+    "catalogReportSourceAll": [
+      {
+        "type": 0,
+        "value": "All sources"
+      }
+    ],
+    "catalogReportSourceEvents": [
+      {
+        "type": 0,
+        "value": "Events (OSAC)"
+      }
+    ],
+    "catalogReportSourceFilter": [
+      {
+        "type": 0,
+        "value": "Source filter"
+      }
+    ],
+    "catalogReportSourceOpenshift": [
+      {
+        "type": 0,
+        "value": "OpenShift"
+      }
+    ],
+    "catalogReportTableAria": [
+      {
+        "type": 0,
+        "value": "Catalog cost breakdown by SKU"
+      }
+    ],
+    "catalogResolutionDaily": [
+      {
+        "type": 0,
+        "value": "Daily"
+      }
+    ],
+    "catalogResolutionMonthly": [
+      {
+        "type": 0,
+        "value": "Monthly"
+      }
+    ],
+    "catalogSaveError": [
+      {
+        "type": 0,
+        "value": "Unable to save catalog."
+      }
+    ],
+    "catalogSearchPlaceholder": [
+      {
+        "type": 0,
+        "value": "Filter catalogs by name..."
+      }
+    ],
+    "catalogSkuEditRate": [
+      {
+        "type": 0,
+        "value": "Edit rate"
+      }
+    ],
+    "catalogSkuEmptyDesc": [
+      {
+        "type": 0,
+        "value": "Enable a catalog with active SKU items under Settings > Catalogs to assign SKU rates here."
+      }
+    ],
+    "catalogSkuEmptyTitle": [
+      {
+        "type": 0,
+        "value": "No catalog items available"
+      }
+    ],
+    "catalogSkuFilterAll": [
+      {
+        "type": 0,
+        "value": "All items ("
+      },
+      {
+        "type": 1,
+        "value": "count"
+      },
+      {
+        "type": 0,
+        "value": ")"
+      }
+    ],
+    "catalogSkuFilterRated": [
+      {
+        "type": 0,
+        "value": "Rated ("
+      },
+      {
+        "type": 1,
+        "value": "count"
+      },
+      {
+        "type": 0,
+        "value": ")"
+      }
+    ],
+    "catalogSkuFilterUnrated": [
+      {
+        "type": 0,
+        "value": "Unrated ("
+      },
+      {
+        "type": 1,
+        "value": "count"
+      },
+      {
+        "type": 0,
+        "value": ")"
+      }
+    ],
+    "catalogSkuMeasurement": [
+      {
+        "type": 0,
+        "value": "Measurement"
+      }
+    ],
+    "catalogSkuMonthlyOnlyHelp": [
+      {
+        "type": 0,
+        "value": "Node and PVC SKUs use monthly presence billing and cannot be rated hourly."
+      }
+    ],
+    "catalogSkuRateInvalid": [
+      {
+        "type": 0,
+        "value": "Enter a valid non-negative rate."
+      }
+    ],
+    "catalogSkuRateModalTitle": [
+      {
+        "type": 0,
+        "value": "Set SKU rate: "
+      },
+      {
+        "type": 1,
+        "value": "name"
+      }
+    ],
+    "catalogSkuRateSaveError": [
+      {
+        "type": 0,
+        "value": "Unable to update price list SKU rates."
+      }
+    ],
+    "catalogSkuRateValueLabel": [
+      {
+        "type": 0,
+        "value": "Rate ("
+      },
+      {
+        "type": 1,
+        "value": "currency"
+      },
+      {
+        "type": 0,
+        "value": ")"
+      }
+    ],
+    "catalogSkuRated": [
+      {
+        "type": 0,
+        "value": "Rated"
+      }
+    ],
+    "catalogSkuRatesDesc": [
+      {
+        "type": 0,
+        "value": "Assign hourly or monthly presence rates to active catalog items from enabled catalogs. Items without a rate appear as Unrated."
+      }
+    ],
+    "catalogSkuRatesDisabledNotice": [
+      {
+        "type": 0,
+        "value": "This price list is disabled. Re-enable it to modify catalog SKU rates."
+      }
+    ],
+    "catalogSkuRatesTitle": [
+      {
+        "type": 0,
+        "value": "Catalog SKU rates"
+      }
+    ],
+    "catalogSkuRemoveRate": [
+      {
+        "type": 0,
+        "value": "Remove SKU rate"
+      }
+    ],
+    "catalogSkuSearchPlaceholder": [
+      {
+        "type": 0,
+        "value": "Filter by SKU, item name, or catalog..."
+      }
+    ],
+    "catalogSkuSetRate": [
+      {
+        "type": 0,
+        "value": "Set rate"
+      }
+    ],
+    "catalogSkuUnrated": [
+      {
+        "type": 0,
+        "value": "Unrated"
+      }
+    ],
+    "catalogSource": [
+      {
+        "type": 0,
+        "value": "Source"
+      }
+    ],
+    "catalogSourceManual": [
+      {
+        "type": 0,
+        "value": "Manual"
+      }
+    ],
+    "catalogSourceOsac": [
+      {
+        "type": 0,
+        "value": "OSAC (Read-only)"
+      }
+    ],
+    "catalogToggleEnabledAria": [
+      {
+        "type": 0,
+        "value": "Enable or disable catalog "
+      },
+      {
+        "type": 1,
+        "value": "name"
+      }
+    ],
+    "catalogViewItems": [
+      {
+        "type": 0,
+        "value": "View items"
+      }
+    ],
+    "catalogsDesc": [
+      {
+        "type": 0,
+        "value": "Manage product catalogs synchronized from OSAC or defined manually. Enabled catalogs expose their SKU items for rating in Price Lists."
+      }
+    ],
+    "catalogsTitle": [
+      {
+        "type": 0,
+        "value": "Catalogs"
+      }
+    ],
     "chartCostForecastConeLabel": [
       {
         "type": 0,
@@ -18767,6 +19363,14 @@
               {
                 "type": 0,
                 "value": "Microsoft Azure filtered by OpenShift"
+              }
+            ]
+          },
+          "catalog": {
+            "value": [
+              {
+                "type": 0,
+                "value": "Catalog"
               }
             ]
           },

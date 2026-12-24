@@ -29,6 +29,10 @@ jest.mock('./rates', () => ({
   ),
 }));
 
+jest.mock('./catalogRates', () => ({
+  CatalogRates: () => <div data-testid="catalog-rates-panel" />,
+}));
+
 jest.mock('./costModels', () => ({
   CostModels: () => <div data-testid="cost-models-panel" />,
 }));
@@ -129,6 +133,10 @@ describe('priceListBreakdown', () => {
 
     await waitFor(() => expect(screen.getByTestId('cost-models-panel')).toBeInTheDocument());
     expect(screen.queryByTestId('rates-panel')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /catalog sku rates/i }));
+
+    await waitFor(() => expect(screen.getByTestId('catalog-rates-panel')).toBeInTheDocument());
   });
 
   test('shows unavailable state when price list fetch fails', async () => {

@@ -279,6 +279,425 @@ const messages = defineMessages({
     description: 'Capacity',
     id: 'capacity',
   },
+  catalogAffectedPriceListsWarning: {
+    defaultMessage:
+      'Deleting this entry will remove its SKU rate from {count, plural, one {# price list} other {# price lists}}:',
+    description: 'Warning showing price lists affected by deleting a catalog or item',
+    id: 'catalogAffectedPriceListsWarning',
+  },
+  catalogBillingMode: {
+    defaultMessage: 'Billing mode',
+    description: 'Catalog item billing mode column',
+    id: 'catalogBillingMode',
+  },
+  catalogBillingModeHourly: {
+    defaultMessage: 'Hourly',
+    description: 'Hourly catalog billing mode',
+    id: 'catalogBillingModeHourly',
+  },
+  catalogBillingModeMixed: {
+    defaultMessage: 'Mixed',
+    description: 'Mixed catalog billing mode',
+    id: 'catalogBillingModeMixed',
+  },
+  catalogBillingModeMonthly: {
+    defaultMessage: 'Monthly presence',
+    description: 'Monthly presence catalog billing mode',
+    id: 'catalogBillingModeMonthly',
+  },
+  catalogCostType: {
+    defaultMessage: 'Cost type',
+    description: 'Cost type column or form label',
+    id: 'catalogCostType',
+  },
+  catalogCreateTitle: {
+    defaultMessage: 'Create catalog',
+    description: 'Create catalog button and modal title',
+    id: 'catalogCreateTitle',
+  },
+  catalogDeleteConfirm: {
+    defaultMessage: 'Are you sure you want to delete catalog "{name}"?',
+    description: 'Confirmation prompt for deleting a catalog',
+    id: 'catalogDeleteConfirm',
+  },
+  catalogDeleteError: {
+    defaultMessage: 'Unable to delete catalog.',
+    description: 'Error when catalog deletion fails',
+    id: 'catalogDeleteError',
+  },
+  catalogDeleteTitle: {
+    defaultMessage: 'Delete catalog',
+    description: 'Delete catalog modal title',
+    id: 'catalogDeleteTitle',
+  },
+  catalogDisabled: {
+    defaultMessage: 'Disabled',
+    description: 'Catalog disabled status label',
+    id: 'catalogDisabled',
+  },
+  catalogEditTitle: {
+    defaultMessage: 'Edit catalog',
+    description: 'Edit catalog modal title',
+    id: 'catalogEditTitle',
+  },
+  catalogEmptyDesc: {
+    defaultMessage: 'Create a manual catalog or enable OSAC synchronization to manage SKU items.',
+    description: 'Empty catalogs state description',
+    id: 'catalogEmptyDesc',
+  },
+  catalogEmptyTitle: {
+    defaultMessage: 'No catalogs found',
+    description: 'Empty catalogs state title',
+    id: 'catalogEmptyTitle',
+  },
+  catalogEnabled: {
+    defaultMessage: 'Enabled',
+    description: 'Catalog enabled status label',
+    id: 'catalogEnabled',
+  },
+  catalogEnabledLabel: {
+    defaultMessage: 'Enable catalog for rating in price lists',
+    description: 'Checkbox label for enabling a catalog',
+    id: 'catalogEnabledLabel',
+  },
+  catalogExternalSku: {
+    defaultMessage: 'External SKU',
+    description: 'External SKU column and form label',
+    id: 'catalogExternalSku',
+  },
+  catalogItemColumn: {
+    defaultMessage: 'Catalog item',
+    description: 'Catalog item column label',
+    id: 'catalogItemColumn',
+  },
+  catalogItemCreateTitle: {
+    defaultMessage: 'Add catalog item',
+    description: 'Add catalog item button and modal title',
+    id: 'catalogItemCreateTitle',
+  },
+  catalogItemDeleteConfirm: {
+    defaultMessage: 'Are you sure you want to delete catalog item "{name}"?',
+    description: 'Confirmation prompt for deleting a catalog item',
+    id: 'catalogItemDeleteConfirm',
+  },
+  catalogItemDeleteTitle: {
+    defaultMessage: 'Delete catalog item',
+    description: 'Delete catalog item modal title',
+    id: 'catalogItemDeleteTitle',
+  },
+  catalogItemEditTitle: {
+    defaultMessage: 'Edit catalog item',
+    description: 'Edit catalog item modal title',
+    id: 'catalogItemEditTitle',
+  },
+  catalogItemFieldsRequired: {
+    defaultMessage: 'Name and external SKU are required.',
+    description: 'Validation message when catalog item fields are missing',
+    id: 'catalogItemFieldsRequired',
+  },
+  catalogItemSaveError: {
+    defaultMessage: 'Unable to save catalog item.',
+    description: 'Error when saving a catalog item fails',
+    id: 'catalogItemSaveError',
+  },
+  catalogItemsCount: {
+    defaultMessage: 'Items',
+    description: 'Catalog item count column',
+    id: 'catalogItemsCount',
+  },
+  catalogItemsEmptyDesc: {
+    defaultMessage: 'This catalog does not contain any active SKU items yet.',
+    description: 'Empty catalog items state description',
+    id: 'catalogItemsEmptyDesc',
+  },
+  catalogItemsEmptyTitle: {
+    defaultMessage: 'No catalog items',
+    description: 'Empty catalog items state title',
+    id: 'catalogItemsEmptyTitle',
+  },
+  catalogItemsPanelTitle: {
+    defaultMessage: 'Catalog items: {name}',
+    description: 'Header for selected catalog items panel',
+    id: 'catalogItemsPanelTitle',
+  },
+  catalogItemsTitle: {
+    defaultMessage: 'Catalog items',
+    description: 'Catalog items table label',
+    id: 'catalogItemsTitle',
+  },
+  catalogLoadError: {
+    defaultMessage: 'Unable to load catalogs.',
+    description: 'Error loading catalogs',
+    id: 'catalogLoadError',
+  },
+  catalogMeasurementHour: {
+    defaultMessage: 'Per hour',
+    description: 'Hourly SKU rate measurement option',
+    id: 'catalogMeasurementHour',
+  },
+  catalogMeasurementMonth: {
+    defaultMessage: 'Per month (presence)',
+    description: 'Monthly presence SKU rate measurement option',
+    id: 'catalogMeasurementMonth',
+  },
+  catalogName: {
+    defaultMessage: 'Name',
+    description: 'Name column or form label',
+    id: 'catalogName',
+  },
+  catalogNameRequired: {
+    defaultMessage: 'Catalog name is required.',
+    description: 'Validation error when catalog name is blank',
+    id: 'catalogNameRequired',
+  },
+  catalogObjectType: {
+    defaultMessage: 'Object type',
+    description: 'Catalog item object type column',
+    id: 'catalogObjectType',
+  },
+  catalogOsacReadOnlyNotice: {
+    defaultMessage:
+      'Synced from OSAC — catalog details and items are read-only in Cost Management. Toggle Enabled to control whether these SKUs appear in price lists.',
+    description: 'Read-only info notice for OSAC-synced catalogs',
+    id: 'catalogOsacReadOnlyNotice',
+  },
+  catalogPublished: {
+    defaultMessage: 'Published',
+    description: 'Catalog item published status column',
+    id: 'catalogPublished',
+  },
+  catalogPublishedNo: {
+    defaultMessage: 'Unpublished',
+    description: 'Unpublished catalog item label',
+    id: 'catalogPublishedNo',
+  },
+  catalogPublishedYes: {
+    defaultMessage: 'Published',
+    description: 'Published catalog item label',
+    id: 'catalogPublishedYes',
+  },
+  catalogReportAllCatalogs: {
+    defaultMessage: 'All catalogs',
+    description: 'Filter option for all catalogs in catalog report',
+    id: 'catalogReportAllCatalogs',
+  },
+  catalogReportAllTypes: {
+    defaultMessage: 'All object types',
+    description: 'Filter option for all object types in catalog report',
+    id: 'catalogReportAllTypes',
+  },
+  catalogReportEmptyDesc: {
+    defaultMessage: 'No catalog SKU costs were recorded for the selected date range and filters.',
+    description: 'Empty catalog cost report description',
+    id: 'catalogReportEmptyDesc',
+  },
+  catalogReportEmptyTitle: {
+    defaultMessage: 'No catalog cost data',
+    description: 'Empty catalog cost report title',
+    id: 'catalogReportEmptyTitle',
+  },
+  catalogReportLoadError: {
+    defaultMessage: 'Unable to load catalog cost report.',
+    description: 'Error when catalog cost report fails',
+    id: 'catalogReportLoadError',
+  },
+  catalogReportPeriodBreakdownAria: {
+    defaultMessage: 'Period cost breakdown for {name}',
+    description: 'Aria label for expanded catalog SKU period table',
+    id: 'catalogReportPeriodBreakdownAria',
+  },
+  catalogReportPeriodColumn: {
+    defaultMessage: 'Period',
+    description: 'Date or month column in period breakdown',
+    id: 'catalogReportPeriodColumn',
+  },
+  catalogReportResolution: {
+    defaultMessage: 'Resolution',
+    description: 'Catalog cost report resolution toggle group label',
+    id: 'catalogReportResolution',
+  },
+  catalogReportSourceAll: {
+    defaultMessage: 'All sources',
+    description: 'Filter option for all sources in catalog report',
+    id: 'catalogReportSourceAll',
+  },
+  catalogReportSourceEvents: {
+    defaultMessage: 'Events (OSAC)',
+    description: 'Events source label in catalog report',
+    id: 'catalogReportSourceEvents',
+  },
+  catalogReportSourceFilter: {
+    defaultMessage: 'Source filter',
+    description: 'Source filter dropdown aria label',
+    id: 'catalogReportSourceFilter',
+  },
+  catalogReportSourceOpenshift: {
+    defaultMessage: 'OpenShift',
+    description: 'OpenShift source label in catalog report',
+    id: 'catalogReportSourceOpenshift',
+  },
+  catalogReportTableAria: {
+    defaultMessage: 'Catalog cost breakdown by SKU',
+    description: 'Catalog cost report table aria label',
+    id: 'catalogReportTableAria',
+  },
+  catalogResolutionDaily: {
+    defaultMessage: 'Daily',
+    description: 'Daily resolution button label',
+    id: 'catalogResolutionDaily',
+  },
+  catalogResolutionMonthly: {
+    defaultMessage: 'Monthly',
+    description: 'Monthly resolution button label',
+    id: 'catalogResolutionMonthly',
+  },
+  catalogSaveError: {
+    defaultMessage: 'Unable to save catalog.',
+    description: 'Error saving catalog',
+    id: 'catalogSaveError',
+  },
+  catalogSearchPlaceholder: {
+    defaultMessage: 'Filter catalogs by name...',
+    description: 'Catalog search input placeholder',
+    id: 'catalogSearchPlaceholder',
+  },
+  catalogSkuEditRate: {
+    defaultMessage: 'Edit rate',
+    description: 'Button to edit an existing SKU rate',
+    id: 'catalogSkuEditRate',
+  },
+  catalogSkuEmptyDesc: {
+    defaultMessage: 'Enable a catalog with active SKU items under Settings > Catalogs to assign SKU rates here.',
+    description: 'Empty SKU rates state description',
+    id: 'catalogSkuEmptyDesc',
+  },
+  catalogSkuEmptyTitle: {
+    defaultMessage: 'No catalog items available',
+    description: 'Empty SKU rates state title',
+    id: 'catalogSkuEmptyTitle',
+  },
+  catalogSkuFilterAll: {
+    defaultMessage: 'All items ({count})',
+    description: 'Filter option showing all catalog items',
+    id: 'catalogSkuFilterAll',
+  },
+  catalogSkuFilterRated: {
+    defaultMessage: 'Rated ({count})',
+    description: 'Filter option showing rated catalog items',
+    id: 'catalogSkuFilterRated',
+  },
+  catalogSkuFilterUnrated: {
+    defaultMessage: 'Unrated ({count})',
+    description: 'Filter option showing unrated catalog items',
+    id: 'catalogSkuFilterUnrated',
+  },
+  catalogSkuMeasurement: {
+    defaultMessage: 'Measurement',
+    description: 'Measurement form label for SKU rate',
+    id: 'catalogSkuMeasurement',
+  },
+  catalogSkuMonthlyOnlyHelp: {
+    defaultMessage: 'Node and PVC SKUs use monthly presence billing and cannot be rated hourly.',
+    description: 'Helper text explaining monthly-only constraint for node/PVC SKUs',
+    id: 'catalogSkuMonthlyOnlyHelp',
+  },
+  catalogSkuRateInvalid: {
+    defaultMessage: 'Enter a valid non-negative rate.',
+    description: 'Validation error for invalid SKU rate value',
+    id: 'catalogSkuRateInvalid',
+  },
+  catalogSkuRateModalTitle: {
+    defaultMessage: 'Set SKU rate: {name}',
+    description: 'Modal title when setting or editing a SKU rate',
+    id: 'catalogSkuRateModalTitle',
+  },
+  catalogSkuRateSaveError: {
+    defaultMessage: 'Unable to update price list SKU rates.',
+    description: 'Error when saving SKU rates on a price list fails',
+    id: 'catalogSkuRateSaveError',
+  },
+  catalogSkuRateValueLabel: {
+    defaultMessage: 'Rate ({currency})',
+    description: 'Rate input label with currency',
+    id: 'catalogSkuRateValueLabel',
+  },
+  catalogSkuRated: {
+    defaultMessage: 'Rated',
+    description: 'Badge indicating a catalog item has a rate in this price list',
+    id: 'catalogSkuRated',
+  },
+  catalogSkuRatesDesc: {
+    defaultMessage:
+      'Assign hourly or monthly presence rates to active catalog items from enabled catalogs. Items without a rate appear as Unrated.',
+    description: 'Description for the Catalog SKU rates tab in Price List breakdown',
+    id: 'catalogSkuRatesDesc',
+  },
+  catalogSkuRatesDisabledNotice: {
+    defaultMessage: 'This price list is disabled. Re-enable it to modify catalog SKU rates.',
+    description: 'Notice when editing SKU rates on a disabled price list is blocked',
+    id: 'catalogSkuRatesDisabledNotice',
+  },
+  catalogSkuRatesTitle: {
+    defaultMessage: 'Catalog SKU rates',
+    description: 'Tab title for catalog SKU rates in Price List breakdown',
+    id: 'catalogSkuRatesTitle',
+  },
+  catalogSkuRemoveRate: {
+    defaultMessage: 'Remove SKU rate',
+    description: 'Button aria-label to remove a SKU rate from a price list',
+    id: 'catalogSkuRemoveRate',
+  },
+  catalogSkuSearchPlaceholder: {
+    defaultMessage: 'Filter by SKU, item name, or catalog...',
+    description: 'Search placeholder for price list SKU rates table',
+    id: 'catalogSkuSearchPlaceholder',
+  },
+  catalogSkuSetRate: {
+    defaultMessage: 'Set rate',
+    description: 'Button to assign a rate to an unrated SKU',
+    id: 'catalogSkuSetRate',
+  },
+  catalogSkuUnrated: {
+    defaultMessage: 'Unrated',
+    description: 'Badge indicating a catalog item has no rate in this price list',
+    id: 'catalogSkuUnrated',
+  },
+  catalogSource: {
+    defaultMessage: 'Source',
+    description: 'Catalog source column',
+    id: 'catalogSource',
+  },
+  catalogSourceManual: {
+    defaultMessage: 'Manual',
+    description: 'Manual catalog source badge',
+    id: 'catalogSourceManual',
+  },
+  catalogSourceOsac: {
+    defaultMessage: 'OSAC (Read-only)',
+    description: 'OSAC catalog source badge',
+    id: 'catalogSourceOsac',
+  },
+  catalogToggleEnabledAria: {
+    defaultMessage: 'Enable or disable catalog {name}',
+    description: 'Aria label for catalog enable switch',
+    id: 'catalogToggleEnabledAria',
+  },
+  catalogViewItems: {
+    defaultMessage: 'View items',
+    description: 'Button to view items in a catalog',
+    id: 'catalogViewItems',
+  },
+  catalogsDesc: {
+    defaultMessage:
+      'Manage product catalogs synchronized from OSAC or defined manually. Enabled catalogs expose their SKU items for rating in Price Lists.',
+    description: 'Description text for the Settings Catalogs tab',
+    id: 'catalogsDesc',
+  },
+  catalogsTitle: {
+    defaultMessage: 'Catalogs',
+    description: 'Settings Catalogs tab title',
+    id: 'catalogsTitle',
+  },
   chartCostForecastConeLabel: {
     defaultMessage: 'Cost confidence ({dateRange})',
     description: 'Cost confidence (Jan 1-31)',
@@ -3914,6 +4333,7 @@ const messages = defineMessages({
       'aws_ocp {Amazon Web Services filtered by OpenShift} ' +
       'azure {Microsoft Azure} ' +
       'azure_ocp {Microsoft Azure filtered by OpenShift} ' +
+      'catalog {Catalog} ' +
       'events {Events} ' +
       'gcp {Google Cloud} ' +
       'gcp_ocp {Google Cloud filtered by OpenShift} ' +

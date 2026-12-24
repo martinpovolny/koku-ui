@@ -148,6 +148,7 @@ class ExplorerHeaderBase extends React.Component<ExplorerHeaderProps, ExplorerHe
         hasAwsOcp={this.isAwsOcpAvailable()}
         hasAzure={hasAzure}
         hasAzureOcp={this.isAzureOcpAvailable()}
+        hasCatalog={hasEvents || hasOcp}
         hasEvents={hasEvents}
         hasGcp={hasGcp}
         hasGcpOcp={this.isGcpOcpAvailable()}
@@ -227,33 +228,126 @@ class ExplorerHeaderBase extends React.Component<ExplorerHeaderProps, ExplorerHe
     return hasAwsOcp || hasAzureOcp || hasGcpOcp;
   };
 
-  public render() {
+  private renderGroupByControl = (noProviders: boolean) => {
+    const { endDate, groupBy, onGroupBySelect, perspective, startDate } = this.props;
+    if (perspective === PerspectiveType.catalog) {
+      return null;
+    }
+    const orgPathsType = getOrgReportPathsType(perspective);
+    const resourcePathsType = getResourcePathsType(perspective);
+    const tagPathsType = getTagReportPathsType(perspective);
+    return (
+      <FlexItem>
+        <GroupBy
+          endDate={endDate}
+          getIdKeyForGroupBy={getIdKeyForGroupBy}
+          groupBy={groupBy}
+          isDisabled={noProviders}
+          onSelect={onGroupBySelect}
+          options={getGroupByOptions(perspective)}
+          orgPathsType={orgPathsType}
+          perspective={perspective}
+          resourcePathsType={resourcePathsType}
+          showCostCategories={
+            resourcePathsType === ResourcePathsType.aws || resourcePathsType === ResourcePathsType.awsOcp
+          }
+          showOrgs={orgPathsType}
+          showTags={tagPathsType}
+          startDate={startDate}
+          tagPathsType={tagPathsType}
+        />
+      </FlexItem>
+    );
+  };
+
+  private renderFilterAndCostBar = (noProviders: boolean) => {
     const {
       costDistribution,
-      costType,
-      currency,
       dateRangeType,
       endDate,
       groupBy,
       intl,
       isCurrentMonthData,
       isDataAvailable,
-      isExportsToggleEnabled,
       isPreviousMonthData,
-      onCostDistributionSelect,
-      onCostTypeSelect,
-      onCurrencySelect,
       onDateRangeSelect,
       onFilterAdded,
       onFilterRemoved,
-      onGroupBySelect,
       perspective,
       providers,
       providersError,
-      providersFetchStatus,
-      report,
       query,
+      report,
       startDate,
+    } = this.props;
+    if (perspective === PerspectiveType.catalog) {
+      return null;
+    }
+    const showContent = report && !providersError && providers?.meta?.count > 0;
+    const { cost, infrastructureCost, supplementaryCost } = getTotalCost(report, costDistribution);
+    const dateRange = intl.formatDateTimeRange(new Date(startDate + 'T00:00:00'), new Date(endDate + 'T00:00:00'), {
+      day: 'numeric',
+      month: 'long',
+    });
+    return (
+      <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} style={styles.filterContainer}>
+        <FlexItem>
+          <ExplorerFilter
+            dateRangeType={dateRangeType}
+            endDate={endDate}
+            groupBy={groupBy}
+            isCurrentMonthData={isCurrentMonthData}
+            isDataAvailable={isDataAvailable}
+            isDisabled={noProviders}
+            isPreviousMonthData={isPreviousMonthData}
+            onDateRangeSelect={onDateRangeSelect}
+            onFilterAdded={onFilterAdded}
+            onFilterRemoved={onFilterRemoved}
+            perspective={perspective}
+            query={query}
+            startDate={startDate}
+          />
+        </FlexItem>
+        <FlexItem>
+          {showContent && (
+            <>
+              {perspective === PerspectiveType.ocp ? (
+                <Tooltip
+                  content={intl.formatMessage(messages.dashboardTotalCostTooltip, {
+                    infrastructureCost,
+                    supplementaryCost,
+                  })}
+                  enableFlip
+                >
+                  <Title headingLevel="h2" style={styles.costValue} size={TitleSizes['4xl']}>
+                    {cost}
+                  </Title>
+                </Tooltip>
+              ) : (
+                <Title headingLevel="h2" style={styles.costValue} size={TitleSizes['4xl']}>
+                  {cost}
+                </Title>
+              )}
+              <div style={styles.dateTitle}>{intl.formatMessage(messages.sinceDate, { dateRange })}</div>
+            </>
+          )}
+        </FlexItem>
+      </Flex>
+    );
+  };
+
+  public render() {
+    const {
+      costDistribution,
+      costType,
+      currency,
+      intl,
+      isExportsToggleEnabled,
+      onCostDistributionSelect,
+      onCostTypeSelect,
+      onCurrencySelect,
+      perspective,
+      providersFetchStatus,
     } = this.props;
 
     // Note: No need to test OCP on cloud here, since that requires at least one provider
@@ -263,19 +357,6 @@ class ExplorerHeaderBase extends React.Component<ExplorerHeaderProps, ExplorerHe
     const noGcpProviders = !this.isGcpAvailable() && providersFetchStatus === FetchStatus.complete;
     const noOcpProviders = !this.isOcpAvailable() && providersFetchStatus === FetchStatus.complete;
     const noProviders = noAwsProviders && noAzureProviders && noEventsProviders && noGcpProviders && noOcpProviders;
-
-    const groupByOptions = getGroupByOptions(perspective);
-    const orgPathsType = getOrgReportPathsType(perspective);
-    const resourcePathsType = getResourcePathsType(perspective);
-    const tagPathsType = getTagReportPathsType(perspective);
-
-    const showContent = report && !providersError && providers?.meta?.count > 0;
-    const { cost, infrastructureCost, supplementaryCost } = getTotalCost(report, costDistribution);
-
-    const dateRange = intl.formatDateTimeRange(new Date(startDate + 'T00:00:00'), new Date(endDate + 'T00:00:00'), {
-      day: 'numeric',
-      month: 'long',
-    });
 
     return (
       <header>
@@ -294,26 +375,7 @@ class ExplorerHeaderBase extends React.Component<ExplorerHeaderProps, ExplorerHe
           <FlexItem>
             <Flex>
               <FlexItem>{this.getPerspective(noProviders)}</FlexItem>
-              <FlexItem>
-                <GroupBy
-                  endDate={endDate}
-                  getIdKeyForGroupBy={getIdKeyForGroupBy}
-                  groupBy={groupBy}
-                  isDisabled={noProviders}
-                  onSelect={onGroupBySelect}
-                  options={groupByOptions}
-                  orgPathsType={orgPathsType}
-                  perspective={perspective}
-                  resourcePathsType={resourcePathsType}
-                  showCostCategories={
-                    resourcePathsType === ResourcePathsType.aws || resourcePathsType === ResourcePathsType.awsOcp
-                  }
-                  showOrgs={orgPathsType}
-                  showTags={tagPathsType}
-                  startDate={startDate}
-                  tagPathsType={tagPathsType}
-                />
-              </FlexItem>
+              {this.renderGroupByControl(noProviders)}
               {costDistribution && (
                 <FlexItem>
                   <CostDistribution costDistribution={costDistribution} onSelect={onCostDistributionSelect} />
@@ -327,49 +389,7 @@ class ExplorerHeaderBase extends React.Component<ExplorerHeaderProps, ExplorerHe
             </Flex>
           </FlexItem>
         </Flex>
-        <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} style={styles.filterContainer}>
-          <FlexItem>
-            <ExplorerFilter
-              dateRangeType={dateRangeType}
-              endDate={endDate}
-              groupBy={groupBy}
-              isCurrentMonthData={isCurrentMonthData}
-              isDataAvailable={isDataAvailable}
-              isDisabled={noProviders}
-              isPreviousMonthData={isPreviousMonthData}
-              onFilterAdded={onFilterAdded}
-              onFilterRemoved={onFilterRemoved}
-              onDateRangeSelect={onDateRangeSelect}
-              perspective={perspective}
-              query={query}
-              startDate={startDate}
-            />
-          </FlexItem>
-          <FlexItem>
-            {showContent && (
-              <>
-                {perspective === PerspectiveType.ocp ? (
-                  <Tooltip
-                    content={intl.formatMessage(messages.dashboardTotalCostTooltip, {
-                      infrastructureCost,
-                      supplementaryCost,
-                    })}
-                    enableFlip
-                  >
-                    <Title headingLevel="h2" style={styles.costValue} size={TitleSizes['4xl']}>
-                      {cost}
-                    </Title>
-                  </Tooltip>
-                ) : (
-                  <Title headingLevel="h2" style={styles.costValue} size={TitleSizes['4xl']}>
-                    {cost}
-                  </Title>
-                )}
-                <div style={styles.dateTitle}>{intl.formatMessage(messages.sinceDate, { dateRange })}</div>
-              </>
-            )}
-          </FlexItem>
-        </Flex>
+        {this.renderFilterAndCostBar(noProviders)}
       </header>
     );
   }

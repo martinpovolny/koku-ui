@@ -28,6 +28,7 @@ export const enum PerspectiveType {
   awsOcp = 'aws_ocp', // Aws filtered by Ocp
   azure = 'azure',
   azureOcp = 'azure_ocp', // Azure filtered by Ocp
+  catalog = 'catalog',
   events = 'events',
   gcp = 'gcp',
   gcpOcp = 'gcp_ocp', // Gcp filtered by Ocp
@@ -111,6 +112,16 @@ export const groupByOcpOptions: {
   { label: 'project', value: 'project' },
 ];
 
+const isRequestedEventsOrCatalog = (
+  perspective: string | undefined,
+  userAccess: UserAccess,
+  eventsProviders?: Providers,
+  ocpProviders?: Providers
+) =>
+  (perspective === PerspectiveType.catalog &&
+    (isEventsAvailable(userAccess, eventsProviders) || isOcpAvailable(userAccess, ocpProviders))) ||
+  (perspective === PerspectiveType.events && isEventsAvailable(userAccess, eventsProviders));
+
 export const getPerspectiveDefault = ({
   awsProviders,
   azureProviders,
@@ -131,7 +142,7 @@ export const getPerspectiveDefault = ({
   const perspective = queryFromRoute.perspective;
 
   // Upon page refresh, perspective param takes precedence
-  if (perspective === PerspectiveType.events && isEventsAvailable(userAccess, eventsProviders)) {
+  if (isRequestedEventsOrCatalog(perspective, userAccess, eventsProviders, ocpProviders)) {
     return perspective;
   }
   if (!isOnPremEnabled) {
@@ -190,6 +201,9 @@ export const getGroupByDefault = (perspective: string) => {
     case PerspectiveType.azure:
     case PerspectiveType.azureOcp:
       result = 'subscription_guid';
+      break;
+    case PerspectiveType.catalog:
+      result = 'catalog_item';
       break;
     case PerspectiveType.events:
       result = 'service';
@@ -271,6 +285,11 @@ export const getIsDataAvailable = ({
       isDataAvailable = hasData(azureProviders);
       isCurrentMonthData = hasCurrentMonthData(azureProviders);
       isPreviousMonthData = hasPreviousMonthData(azureProviders);
+      break;
+    case PerspectiveType.catalog:
+      isDataAvailable = hasData(eventsProviders) || hasData(ocpProviders);
+      isCurrentMonthData = hasCurrentMonthData(eventsProviders) || hasCurrentMonthData(ocpProviders);
+      isPreviousMonthData = hasPreviousMonthData(eventsProviders) || hasPreviousMonthData(ocpProviders);
       break;
     case PerspectiveType.events:
       isDataAvailable = hasData(eventsProviders);
