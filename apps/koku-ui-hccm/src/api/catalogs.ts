@@ -28,7 +28,7 @@ export interface CatalogData {
   created_timestamp?: string;
   description?: string;
   enabled: boolean;
-  external_catalog_id?: string | null;
+  external_id?: string | null;
   item_count?: number;
   name: string;
   source: CatalogSource;
@@ -67,15 +67,9 @@ export interface AffectedPriceList {
   uuid: string;
 }
 
-export interface CatalogAffectedPriceListsResponse {
-  affected_price_lists: AffectedPriceList[];
-  catalog_uuid: string;
-}
+export type CatalogAffectedPriceListsResponse = AffectedPriceList[];
 
-export interface CatalogItemAffectedPriceListsResponse {
-  affected_price_lists: AffectedPriceList[];
-  catalog_item_uuid: string;
-}
+export type CatalogItemAffectedPriceListsResponse = AffectedPriceList[];
 
 export interface PriceListCatalogItemRow {
   catalog_item_uuid: string;

@@ -287,7 +287,7 @@ export const CatalogDeleteModal: React.FC<CatalogDeleteModalProps> = ({
     req
       .then(resp => {
         if (!cancelled) {
-          setAffected(resp.data.affected_price_lists ?? []);
+          setAffected(Array.isArray(resp.data) ? resp.data : []);
         }
       })
       .catch(err => {

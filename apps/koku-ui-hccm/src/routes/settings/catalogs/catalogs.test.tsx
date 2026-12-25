@@ -23,7 +23,7 @@ jest.mock('api/catalogs', () => ({
 const osacCatalog: catalogApi.CatalogData = {
   description: 'Auto-synced from OSAC',
   enabled: true,
-  external_catalog_id: 'osac-default',
+  external_id: 'osac-default',
   item_count: 1,
   name: 'OSAC Catalog',
   source: 'osac',
@@ -34,7 +34,7 @@ const osacCatalog: catalogApi.CatalogData = {
 const manualCatalog: catalogApi.CatalogData = {
   description: 'Custom enterprise SKUs',
   enabled: true,
-  external_catalog_id: null,
+  external_id: null,
   item_count: 1,
   name: 'Custom Catalog',
   source: 'manual',
@@ -87,10 +87,7 @@ describe('Catalogs (unmocked mount)', () => {
       data: { ...osacDetail, enabled: false },
     });
     (catalogApi.fetchCatalogAffectedPriceLists as jest.Mock).mockResolvedValue({
-      data: {
-        affected_price_lists: [{ name: 'Q4 Price List', uuid: 'pl-1' }],
-        catalog_uuid: 'cat-manual-1',
-      },
+      data: [{ name: 'Q4 Price List', uuid: 'pl-1' }],
     });
     (catalogApi.deleteCatalog as jest.Mock).mockResolvedValue({ status: 204 });
   });
