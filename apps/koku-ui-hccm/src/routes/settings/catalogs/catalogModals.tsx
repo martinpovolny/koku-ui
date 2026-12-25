@@ -40,7 +40,7 @@ import messages from 'locales/messages';
 import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 
-const OBJECT_TYPE_OPTIONS: CatalogObjectType[] = ['VM', 'pod', 'node', 'PVC', 'other'];
+const OBJECT_TYPE_OPTIONS: CatalogObjectType[] = ['VM', 'pod', 'node', 'PVC', 'cluster'];
 
 interface CatalogFormModalProps {
   catalog?: CatalogData | null;

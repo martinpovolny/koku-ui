@@ -3,7 +3,7 @@ import { axiosInstance } from 'api';
 import type { PagedLinks, PagedMetaData } from './api';
 
 export type CatalogSource = 'manual' | 'osac';
-export type CatalogObjectType = 'VM' | 'pod' | 'node' | 'PVC' | 'other';
+export type CatalogObjectType = 'VM' | 'pod' | 'node' | 'PVC' | 'cluster';
 export type CatalogMeasurement = 'hour' | 'month';
 export type CatalogCostType = 'Infrastructure' | 'Supplementary';
 export type CatalogReportResolution = 'daily' | 'monthly';

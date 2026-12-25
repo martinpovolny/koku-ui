@@ -40,7 +40,7 @@ export interface CatalogExplorerProps {
   startDate?: string | Date;
 }
 
-const OBJECT_TYPE_FILTERS: CatalogObjectType[] = ['VM', 'pod', 'node', 'PVC', 'other'];
+const OBJECT_TYPE_FILTERS: CatalogObjectType[] = ['VM', 'pod', 'node', 'PVC', 'cluster'];
 
 function toIsoDate(value?: string | Date): string | undefined {
   if (!value) {
